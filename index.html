@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <title>ALMA — Un universo para sentir</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Tipografía Nunito -->
+  <!-- Tipografía Nunito (única tipografía) -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
       --beige: #F5E9D0;
@@ -18,11 +17,12 @@
       --azul: #6D96E5;
 
       --text-main: var(--marron);
-      --transition-fast: 0.25s ease-out;
-      --transition-med: 0.5s ease-out;
-      --radius-big: 20px;
-      --radius-med: 14px;
+      --radius-big: 24px;
+      --radius-med: 16px;
       --radius-small: 10px;
+      --shadow-soft: 0 6px 0 rgba(149, 100, 64, 0.25);
+      --transition-fast: 0.22s ease-out;
+      --transition-med: 0.5s ease-out;
     }
 
     * {
@@ -49,19 +49,18 @@
       width: 100%;
       max-width: 1200px;
       min-height: 100vh;
-      position: relative;
       background: var(--beige);
+      position: relative;
       overflow: hidden;
     }
 
-    /* UTILIDADES GENERALES */
+    /* PANTALLAS */
 
     .screen {
       width: 100%;
       min-height: 100vh;
       padding: 20px 16px 28px;
       display: none;
-      position: relative;
     }
 
     .screen.active {
@@ -74,65 +73,60 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .paper-card {
+    /* ELEMENTOS GENERALES */
+
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    h1 { font-size: 2.2rem; margin-bottom: 6px; }
+    h2 { font-size: 1.6rem; margin-bottom: 4px; }
+    h3 { font-size: 1.15rem; margin-bottom: 4px; }
+
+    p { font-size: 1rem; line-height: 1.45; }
+
+    .paper {
       background: var(--crema);
       border-radius: var(--radius-big);
       border: 2px solid rgba(149, 100, 64, 0.3);
+      box-shadow: var(--shadow-soft);
       padding: 18px 16px;
-      box-shadow: 0 6px 0 rgba(149, 100, 64, 0.18);
       position: relative;
       overflow: hidden;
     }
 
-    .paper-card::before {
+    .paper::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(circle at top left, rgba(255,255,255,0.6), transparent 60%);
-      opacity: 0.7;
       pointer-events: none;
-    }
-
-    h1, h2, h3 {
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    h1 {
-      font-size: 2.1rem;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
-    }
-
-    p {
-      font-size: 1rem;
-      line-height: 1.4;
+      opacity: 0.7;
+      background-image:
+        radial-gradient(circle at top left, rgba(255,255,255,0.6), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.35), transparent 70%);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
       border: 2px solid var(--marron);
       background: var(--rosa);
       color: var(--marron);
-      font-size: 1rem;
       font-weight: 700;
+      font-size: 1rem;
       cursor: pointer;
-      margin-top: 10px;
-      box-shadow: 0 4px 0 rgba(149,100,64,0.35);
+      margin-top: 12px;
+      box-shadow: 0 4px 0 rgba(149,100,64,0.4);
       transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
     .btn:active {
       transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(149,100,64,0.4);
+      box-shadow: 0 2px 0 rgba(149,100,64,0.5);
     }
 
     .btn-secondary {
@@ -140,59 +134,45 @@
     }
 
     .btn-small {
-      padding: 6px 12px;
       font-size: 0.9rem;
-      box-shadow: 0 3px 0 rgba(149,100,64,0.35);
-    }
-
-    .tag {
-      display: inline-block;
-      background: rgba(255,255,255,0.7);
-      border-radius: 999px;
-      border: 1px solid rgba(149,100,64,0.25);
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-right: 6px;
+      padding: 6px 12px;
+      box-shadow: 0 3px 0 rgba(149,100,64,0.4);
     }
 
     .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 12px;
     }
 
     .logo-mini {
       font-weight: 800;
       font-size: 1.1rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--marron);
     }
 
     .chip-nav {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(254,247,232,0.9);
-      border: 1px solid rgba(149,100,64,0.5);
-      font-size: 0.85rem;
+      background: rgba(254,247,232,0.95);
+      border: 2px solid var(--marron);
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 3px 0 rgba(149,100,64,0.3);
     }
 
-    .chip-nav span {
-      font-weight: 600;
-    }
-
-    .nav-badge {
+    .chip-circle {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: var(--amarillo);
       border: 2px solid var(--marron);
+      background: var(--amarillo);
     }
 
     .audio-toggle {
@@ -201,13 +181,13 @@
       gap: 6px;
       padding: 6px 10px;
       border-radius: 999px;
-      border: 1px dashed rgba(149,100,64,0.6);
+      border: 1px dashed var(--marron);
       background: rgba(245,233,208,0.9);
       font-size: 0.8rem;
       cursor: pointer;
     }
 
-    .audio-indicator {
+    .audio-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -216,33 +196,36 @@
       transition: background var(--transition-fast);
     }
 
-    .audio-off .audio-indicator {
+    .audio-off .audio-dot {
       background: transparent;
     }
 
-    .guide-character {
+    /* PERSONAJE GUÍA GENERAL */
+
+    .guide {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       right: 16px;
-      width: 76px;
-      height: 76px;
-      border-radius: 40% 60% 55% 45%;
+      width: 80px;
+      height: 80px;
+      border-radius: 45% 55% 50% 50%;
       background: var(--rosa);
       border: 3px solid var(--marron);
-      box-shadow: 0 6px 0 rgba(149,100,64,0.3);
+      box-shadow: 0 7px 0 rgba(149,100,64,0.4);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      animation: floatGuide 7s ease-in-out infinite;
     }
 
     .guide-face {
-      position: relative;
       width: 70%;
       height: 70%;
       border-radius: 50%;
       background: var(--crema);
       border: 2px solid var(--marron);
+      position: relative;
     }
 
     .eye {
@@ -255,343 +238,380 @@
       animation: blink 5s infinite;
     }
 
-    .eye.left { left: 30%; }
-    .eye.right { right: 30%; }
+    .eye.left { left: 28%; }
+    .eye.right { right: 28%; }
 
     .mouth {
       position: absolute;
       width: 40%;
-      height: 20%;
+      height: 22%;
       border-radius: 0 0 40px 40px;
       border: 2px solid transparent;
       border-bottom-color: var(--marron);
-      bottom: 22%;
+      bottom: 20%;
       left: 30%;
     }
 
     @keyframes blink {
       0%, 9%, 11%, 100% { transform: scaleY(1); }
-      10% { transform: scaleY(0.2); }
+      10% { transform: scaleY(0.15); }
     }
 
-    /* 01. PANTALLA DE BIENVENIDA */
+    @keyframes floatGuide {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* 04. PANTALLA DE BIENVENIDA */
 
     #screen-welcome {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: stretch;
+      background: var(--beige);
       position: relative;
       overflow: hidden;
     }
 
-    .welcome-illustration {
+    .welcome-decoration {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.9;
     }
 
-    .welcome-flower, .welcome-star, .welcome-cloud {
+    .w-flower, .w-star, .w-cloud, .w-scribble {
       position: absolute;
-      border-radius: 50%;
       border: 2px solid var(--marron);
-      opacity: 0.8;
+      border-radius: 50%;
+      box-shadow: 0 4px 0 rgba(149,100,64,0.3);
     }
 
-    .welcome-flower {
-      width: 60px;
-      height: 60px;
+    .w-flower {
+      width: 72px; height: 72px;
       background: var(--rosa);
-      top: 12%;
-      left: 6%;
-      box-shadow: 0 4px 0 rgba(149,100,64,0.3);
-      animation: floatUpDown 5s ease-in-out infinite;
+      top: 10%; left: 6%;
+      animation: floatSoft 6s ease-in-out infinite;
     }
 
-    .welcome-star {
-      width: 40px;
-      height: 40px;
+    .w-star {
+      width: 52px; height: 52px;
       background: var(--amarillo);
-      top: 18%;
-      right: 10%;
+      top: 20%; right: 8%;
       transform: rotate(18deg);
-      box-shadow: 0 4px 0 rgba(149,100,64,0.3);
-      animation: floatUpDown 6s ease-in-out infinite;
+      animation: floatSoft 7s ease-in-out infinite;
     }
 
-    .welcome-cloud {
-      width: 100px;
-      height: 60px;
+    .w-cloud {
+      width: 110px; height: 60px;
       background: var(--crema);
       border-radius: 60% 60% 50% 50%;
-      bottom: 8%;
-      left: 10%;
-      box-shadow: 0 4px 0 rgba(149,100,64,0.25);
-      animation: floatSide 12s linear infinite;
+      bottom: 8%; left: 12%;
+      box-shadow: 0 5px 0 rgba(149,100,64,0.25);
+      animation: floatSide 14s linear infinite;
     }
 
-    @keyframes floatUpDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    .w-scribble {
+      width: 60px; height: 60px;
+      background: transparent;
+      border-radius: 50%;
+      border-style: dashed;
+      border-width: 2px;
+      top: 58%; right: 14%;
+      animation: rotateScribble 12s linear infinite;
     }
 
+    @keyframes floatSoft {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
     @keyframes floatSide {
-      0% { transform: translateX(0); }
-      50% { transform: translateX(16px); }
-      100% { transform: translateX(0); }
+      0%,100% { transform: translateX(0); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes rotateScribble {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     .welcome-card {
       position: relative;
-      max-width: 420px;
+      max-width: 460px;
       margin: 0 auto;
       text-align: center;
     }
 
     .welcome-logo {
-      font-size: 2.3rem;
+      font-size: 2.6rem;
       font-weight: 800;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--marron);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .welcome-claim {
       font-size: 1.1rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .welcome-text {
       font-size: 1rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    /* 02. UNIVERSO PRINCIPAL (HOME) */
+    /* 05. UNIVERSO PRINCIPAL — PAISAJE ILUSTRADO */
 
     #screen-home {
       padding-bottom: 76px;
     }
 
     .home-header {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .home-subtitle {
+    .home-sub {
       font-size: 0.95rem;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    .home-universe {
+    .worldscape {
       margin-top: 10px;
-      position: relative;
       border-radius: var(--radius-big);
       border: 2px solid rgba(149,100,64,0.4);
-      background: linear-gradient(180deg, #FDF3E4 0%, #F5E9D0 40%, #E4F5D9 70%, #D7E8FF 100%);
+      background: linear-gradient(180deg,#FDF3E4 0%,#F5E9D0 40%,#DCEFD1 72%,#D7E8FF 100%);
+      box-shadow: 0 9px 0 rgba(149,100,64,0.35);
+      position: relative;
       overflow: hidden;
-      min-height: 360px;
-      box-shadow: 0 9px 0 rgba(149,100,64,0.3);
+      min-height: 380px;
     }
 
-    .home-layer {
+    /* Capas del paisaje */
+    .layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
     }
 
-    .home-hills {
-      position: absolute;
-      bottom: -12%;
-      left: -4%;
-      width: 120%;
-      height: 55%;
+    .layer-sky {
       background:
-        radial-gradient(circle at 10% 80%, var(--verde) 0, var(--verde) 40%, transparent 55%),
-        radial-gradient(circle at 60% 100%, #C9EAB0 0, #C9EAB0 38%, transparent 54%),
-        radial-gradient(circle at 90% 80%, #B5E39A 0, #B5E39A 36%, transparent 52%);
-      opacity: 0.95;
+        radial-gradient(circle at 12% 18%, rgba(255,223,102,0.7) 0, transparent 55%),
+        radial-gradient(circle at 78% 12%, rgba(109,150,229,0.9) 0, transparent 60%),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.7) 0, transparent 60%);
     }
 
-    .home-sky {
-      position: absolute;
-      top: -12%;
-      left: -10%;
+    .layer-hills {
+      bottom: -10%;
+      left: -8%;
       width: 130%;
       height: 60%;
       background:
-        radial-gradient(circle at 12% 20%, rgba(255,223,102,0.8) 0, transparent 50%),
-        radial-gradient(circle at 80% 10%, rgba(109,150,229,0.8) 0, transparent 55%),
-        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.7) 0, transparent 48%);
+        radial-gradient(circle at 15% 70%, var(--verde) 0, var(--verde) 38%, transparent 52%),
+        radial-gradient(circle at 60% 100%, #C8E9AF 0,#C8E9AF 38%,transparent 52%),
+        radial-gradient(circle at 90% 70%, #B3E39A 0,#B3E39A 36%,transparent 50%);
     }
 
-    .home-river {
-      position: absolute;
-      bottom: -15%;
-      left: 40%;
-      width: 40%;
-      height: 55%;
-      background:
-        radial-gradient(circle at 40% 0%, rgba(255,255,255,0.8) 0, transparent 50%),
-        linear-gradient(180deg, rgba(176,210,255,0.95), rgba(109,150,229,0.9));
+    .layer-river {
+      bottom: -18%;
+      left: 45%;
+      width: 42%;
+      height: 58%;
       border-radius: 60% 50% 0 0;
+      background:
+        radial-gradient(circle at 40% 0, rgba(255,255,255,0.8) 0, transparent 60%),
+        linear-gradient(180deg, rgba(176,210,255,0.9), rgba(109,150,229,0.9));
       opacity: 0.9;
     }
 
-    .home-path {
-      position: absolute;
-      bottom: -8%;
-      left: 4%;
+    .layer-path {
+      bottom: -10%;
+      left: 6%;
       width: 90%;
-      height: 45%;
+      height: 48%;
       background:
-        radial-gradient(circle at 10% 0%, rgba(255,255,255,0.8) 0, transparent 50%),
-        linear-gradient(180deg, #F1D8A1, #E5C18A);
-      clip-path: polygon(0 70%, 30% 36%, 45% 48%, 65% 32%, 100% 0, 100% 100%, 0 100%);
+        radial-gradient(circle at 10% 0%, rgba(255,255,255,0.8) 0, transparent 55%),
+        linear-gradient(180deg,#F3D9A5,#E2BF85);
+      clip-path: polygon(0 80%, 30% 46%, 48% 60%, 72% 40%, 100% 10%, 100% 100%, 0 100%);
       opacity: 0.85;
     }
 
-    .home-sun {
-      position: absolute;
-      top: 8%;
-      left: 16%;
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      background: var(--amarillo);
-      border: 3px solid var(--marron);
-      box-shadow: 0 6px 0 rgba(149,100,64,0.3);
-      animation: floatUpDown 8s ease-in-out infinite;
-    }
-
-    .home-cloud {
-      position: absolute;
+    .layer-cloud-big {
       top: 10%;
-      right: 8%;
-      width: 90px;
-      height: 50px;
-      border-radius: 50px;
+      right: 6%;
+      width: 100px;
+      height: 54px;
       background: var(--crema);
+      border-radius: 40px;
       border: 2px solid var(--marron);
-      box-shadow: 0 5px 0 rgba(149,100,64,0.25);
+      box-shadow: 0 5px 0 rgba(149,100,64,0.3);
       animation: floatSide 16s linear infinite;
     }
-
-    .home-cloud::before,
-    .home-cloud::after {
+    .layer-cloud-big::before,
+    .layer-cloud-big::after {
       content: "";
       position: absolute;
       border-radius: 50%;
+      border: 2px solid var(--marron);
       background: var(--crema);
-      border: 2px solid var(--marron);
+    }
+    .layer-cloud-big::before {
+      width: 42px; height: 42px;
+      top: -16px; left: 8px;
+    }
+    .layer-cloud-big::after {
+      width: 36px; height: 36px;
+      top: -12px; right: 8px;
     }
 
-    .home-cloud::before {
-      width: 40px;
-      height: 40px;
-      top: -16px;
-      left: 8px;
+    .layer-sun {
+      top: 8%;
+      left: 14%;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      border: 3px solid var(--marron);
+      box-shadow: 0 7px 0 rgba(149,100,64,0.35);
+      animation: floatSoft 10s ease-in-out infinite;
     }
 
-    .home-cloud::after {
-      width: 36px;
-      height: 36px;
-      top: -12px;
-      right: 8px;
-    }
+    /* Pequeñas casas, bosques, etc. (a mano, no grid) */
 
-    /* Lugares interactivos (mundos) */
-
-    .world-spot {
+    .tiny-house, .tiny-refuge, .tiny-forest, .tiny-garden, .tiny-mountain {
       position: absolute;
-      border-radius: 30px;
+      border-radius: 20px;
       border: 2px solid var(--marron);
-      background: rgba(254,247,232,0.92);
-      padding: 8px 10px;
+      background: var(--crema);
+      box-shadow: 0 3px 0 rgba(149,100,64,0.35);
+    }
+
+    .tiny-house {
+      width: 60px; height: 50px;
+      bottom: 24%; left: 12%;
+    }
+    .tiny-house::before {
+      content: "";
+      position: absolute;
+      width: 80%;
+      height: 26px;
+      background: var(--rosa);
+      border: 2px solid var(--marron);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      top: -22px; left: 6px;
+      transform: skewX(-6deg);
+    }
+
+    .tiny-refuge {
+      width: 70px; height: 46px;
+      bottom: 20%; right: 8%;
+      background: #E4EFFF;
+    }
+
+    .tiny-forest {
+      width: 82px; height: 70px;
+      bottom: 30%; right: 24%;
+      background: #DDEFE8;
+    }
+
+    .tiny-garden {
+      width: 90px; height: 60px;
+      bottom: 18%; left: 34%;
+      background: #FFF1F6;
+    }
+
+    .tiny-mountain {
+      width: 86px; height: 80px;
+      bottom: 28%; left: 60%;
+      background: #F0D3BF;
+      clip-path: polygon(0 100%, 50% 12%, 100% 100%);
+    }
+
+    /* Manchas de escenario que son interactivos: mundos */
+    .spot {
+      position: absolute;
+      border-radius: 26px;
+      border: 2px solid var(--marron);
+      padding: 6px 10px;
       min-width: 90px;
-      cursor: pointer;
+      background: rgba(254,247,232,0.95);
       box-shadow: 0 4px 0 rgba(149,100,64,0.35);
       display: flex;
       flex-direction: column;
       gap: 2px;
-      pointer-events: auto;
+      cursor: pointer;
       transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      pointer-events: auto;
     }
 
-    .world-spot:hover {
+    .spot:hover {
       transform: translateY(-3px);
-      box-shadow: 0 6px 0 rgba(149,100,64,0.4);
+      box-shadow: 0 6px 0 rgba(149,100,64,0.45);
       background: rgba(254,247,232,1);
     }
 
-    .world-spot-title {
+    .spot-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spot-badge {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--marron);
+    }
+
+    .spot-title {
       font-size: 0.85rem;
       font-weight: 800;
     }
 
-    .world-spot-desc {
+    .spot-sub {
       font-size: 0.75rem;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
-    .world-spot-badge {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid var(--marron);
-      margin-right: 4px;
-      flex-shrink: 0;
-    }
+    /* Ubicación orgánica de cada emoción en el paisaje */
+    .spot-alegria   { bottom: 26%; left: 28%; }
+    .spot-tristeza  { bottom: 22%; right: 10%; }
+    .spot-enojo     { bottom: 40%; left: 60%; }
+    .spot-miedo     { bottom: 40%; right: 22%; }
+    .spot-calma     { bottom: 16%; right: 32%; }
+    .spot-sorpresa  { bottom: 34%; left: 16%; }
+    .spot-verguenza { bottom: 14%; left: 10%; }
+    .spot-amor      { bottom: 30%; right: 46%; }
 
-    .world-spot-row {
-      display: flex;
-      align-items: center;
-    }
+    /* Botón Mi Rincón en forma de etiqueta */
 
-    /* Ubicación de los 8 mundos en el paisaje */
-    .world-alegria   { top: 34%; left: 10%; }
-    .world-tristeza  { top: 38%; right: 8%; }
-    .world-enojo     { bottom: 32%; left: 28%; }
-    .world-miedo     { bottom: 40%; right: 16%; }
-    .world-calma     { bottom: 18%; right: 24%; }
-    .world-sorpresa  { top: 22%; left: 40%; }
-    .world-verguenza { bottom: 18%; left: 6%; }
-    .world-amor      { bottom: 30%; right: 42%; }
-
-    /* Mi Rincón botón flotante */
-
-    .corner-button {
+    .corner-entry {
       position: absolute;
-      bottom: 16px;
-      left: 16px;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 2px solid var(--marron);
-      background: var(--crema);
+      background: rgba(254,247,232,0.96);
       font-size: 0.9rem;
       font-weight: 700;
+      box-shadow: 0 4px 0 rgba(149,100,64,0.35);
       cursor: pointer;
-      box-shadow: 0 4px 0 rgba(149,100,64,0.3);
-      z-index: 3;
+      pointer-events: auto;
     }
 
-    .corner-sticker {
-      width: 22px;
-      height: 22px;
+    .corner-icon {
+      width: 20px; height: 20px;
       border-radius: 50%;
-      background: var(--rosa);
       border: 2px solid var(--marron);
+      background: var(--rosa);
     }
 
     /* 06–07. MUNDOS EMOCIONALES */
-
-    .world-screen {
-      padding-bottom: 76px;
-    }
 
     .back-row {
       display: flex;
@@ -601,15 +621,15 @@
     }
 
     .world-header {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .world-name {
-      font-size: 1.6rem;
+    .world-sub {
+      font-size: 0.95rem;
     }
 
-    .world-intro-card {
-      margin-bottom: 14px;
+    .world-intro {
+      margin-bottom: 12px;
     }
 
     .world-intro-inner {
@@ -618,10 +638,9 @@
       align-items: center;
     }
 
-    .world-character {
-      width: 70px;
-      height: 70px;
-      border-radius: 60% 40% 55% 45%;
+    .world-creature {
+      width: 72px; height: 72px;
+      border-radius: 52% 48% 58% 42%;
       border: 3px solid var(--marron);
       background: var(--rosa);
       position: relative;
@@ -629,97 +648,86 @@
       overflow: hidden;
     }
 
-    .world-character .face {
+    .world-creature .face {
       position: absolute;
-      inset: 14%;
+      inset: 12%;
       border-radius: 50%;
       background: var(--crema);
       border: 2px solid var(--marron);
     }
 
-    .face .eye {
-      width: 6px;
-      height: 6px;
+    .world-creature .face .eye {
+      width: 6px; height: 6px;
     }
 
     .world-stage {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .world-stage-illustration {
+    .stage {
       position: relative;
       border-radius: var(--radius-big);
       border: 2px solid rgba(149,100,64,0.4);
-      min-height: 220px;
+      min-height: 230px;
       overflow: hidden;
-      box-shadow: 0 7px 0 rgba(149,100,64,0.3);
+      box-shadow: 0 8px 0 rgba(149,100,64,0.35);
     }
 
     .stage-element {
       position: absolute;
-      cursor: pointer;
-      border-radius: 40px;
+      border-radius: 28px;
       border: 2px solid var(--marron);
-      background: rgba(254,247,232,0.9);
       padding: 6px 8px;
+      background: rgba(254,247,232,0.96);
       font-size: 0.8rem;
-      box-shadow: 0 4px 0 rgba(149,100,64,0.35);
+      box-shadow: 0 4px 0 rgba(149,100,64,0.4);
+      cursor: pointer;
       transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      z-index: 2;
     }
 
     .stage-element:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 0 rgba(149,100,64,0.4);
+      box-shadow: 0 6px 0 rgba(149,100,64,0.45);
       background: rgba(254,247,232,1);
     }
 
-    .stage-bubble {
+    .bubble {
       position: absolute;
       border-radius: 50%;
-      border: 2px dashed rgba(149,100,64,0.8);
+      border: 2px dashed rgba(149,100,64,0.7);
       opacity: 0.7;
       pointer-events: none;
+      animation: floatSoft 7s ease-in-out infinite;
     }
 
-    .stage-bubble.small {
-      width: 26px; height: 26px;
+    .bubble.small  { width: 24px; height: 24px; }
+    .bubble.medium { width: 42px; height: 42px; }
+    .bubble.large  { width: 60px; height: 60px; }
+
+    .world-activity {
+      margin-bottom: 8px;
     }
 
-    .stage-bubble.medium {
-      width: 40px; height: 40px;
-    }
-
-    .stage-bubble.large {
-      width: 60px; height: 60px;
-    }
-
-    .stage-bubble.float {
-      animation: floatUpDown 6s ease-in-out infinite;
-    }
-
-    .activity-card {
-      margin-bottom: 10px;
-    }
-
-    .activity-title {
+    .world-activity-title {
       font-weight: 700;
       font-size: 1rem;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .world-footer {
-      margin-top: 10px;
+    .world-closing {
       text-align: center;
       font-size: 0.95rem;
+      margin-top: 8px;
     }
 
-    /* Actividad específica: respiración flor (Calma) */
+    /* Flor respiración (Calma) */
 
     .breathing-flower {
       width: 120px;
       height: 120px;
       border-radius: 50%;
-      margin: 10px auto 4px;
+      margin: 8px auto 4px;
       background: var(--verde);
       border: 3px solid var(--marron);
       display: flex;
@@ -732,28 +740,21 @@
     .breathing-flower::after {
       content: "";
       position: absolute;
-      width: 80px;
-      height: 80px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       border: 2px solid var(--marron);
       background: rgba(254,247,232,0.8);
     }
 
-    .breathing-flower::before {
-      top: -26px;
-      left: 18px;
-    }
-    .breathing-flower::after {
-      bottom: -26px;
-      right: 18px;
-    }
+    .breathing-flower::before { top: -26px; left: 16px; }
+    .breathing-flower::after  { bottom: -26px; right: 16px; }
 
     .breathing-core {
-      width: 46px;
-      height: 46px;
+      width: 46px; height: 46px;
       border-radius: 50%;
-      background: var(--crema);
       border: 2px solid var(--marron);
+      background: var(--crema);
     }
 
     .breathing-flower.animate {
@@ -761,19 +762,14 @@
     }
 
     @keyframes breathe {
-      0%, 100% { transform: scale(1); }
+      0%,100% { transform: scale(1); }
       50% { transform: scale(1.16); }
-    }
-
-    .breathing-instruction {
-      font-size: 0.9rem;
-      text-align: center;
     }
 
     /* 08. MI RINCÓN */
 
     #screen-corner {
-      padding-bottom: 64px;
+      padding-bottom: 72px;
     }
 
     .corner-layout {
@@ -787,7 +783,7 @@
       border-radius: var(--radius-big);
       border: 2px solid rgba(149,100,64,0.4);
       padding: 10px;
-      box-shadow: 0 7px 0 rgba(149,100,64,0.3);
+      box-shadow: 0 8px 0 rgba(149,100,64,0.35);
     }
 
     #drawing-canvas {
@@ -815,20 +811,17 @@
     }
 
     .color-dot {
-      width: 20px;
-      height: 20px;
+      width: 20px; height: 20px;
       border-radius: 50%;
       border: 2px solid var(--marron);
       cursor: pointer;
     }
-
     .color-dot.active {
       box-shadow: 0 0 0 3px rgba(149,100,64,0.35);
     }
 
     .brush-size {
-      width: 24px;
-      height: 24px;
+      width: 24px; height: 24px;
       border-radius: 50%;
       border: 2px solid var(--marron);
       background: var(--crema);
@@ -845,15 +838,14 @@
     }
 
     .sticker-panel {
-      margin-top: 8px;
+      margin-top: 6px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
     .sticker {
-      width: 30px;
-      height: 30px;
+      width: 30px; height: 30px;
       border-radius: 50%;
       border: 2px solid var(--marron);
       cursor: pointer;
@@ -861,888 +853,859 @@
       position: relative;
       overflow: hidden;
     }
-
-    .sticker.flower { background: var(--rosa); }
-    .sticker.star   { background: var(--amarillo); }
-    .sticker.cloud  { background: var(--crema); }
-    .sticker.creature { background: var(--azul); }
-
-    .sticker-inner-shape {
+    .sticker-inner {
       position: absolute;
       inset: 5px;
       border-radius: 50%;
       border: 2px solid var(--marron);
-      background: rgba(254,247,232,0.85);
+      background: rgba(254,247,232,0.9);
     }
 
-    .canvas-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+    .sticker.star   { background: var(--amarillo); }
+    .sticker.cloud  { background: var(--crema); }
+    .sticker.creature { background: var(--azul); }
+
+    .sticker.active {
+      box-shadow: 0 0 0 3px rgba(149,100,64,0.35);
     }
 
-    /* RESPONSIVE DESKTOP */
+    /* RESPONSIVE */
 
     @media (min-width: 768px) {
+      .screen {
+        padding: 26px 24px 32px;
+      }
       #screen-welcome {
-        padding: 36px 24px;
+        padding: 40px 24px;
       }
-
-      .welcome-card {
-        max-width: 520px;
+      .worldscape {
+        min-height: 460px;
       }
-
-      .home-universe {
-        min-height: 440px;
-      }
-
       .corner-layout {
         flex-direction: row;
       }
-
       .corner-layout > div {
         flex: 1;
-      }
-
-      #screen-home {
-        padding: 24px 24px 80px;
-      }
-
-      .screen {
-        padding: 24px 24px 32px;
       }
     }
   </style>
 </head>
 <body>
-  <div id="app">
-    <!-- 01. PANTALLA DE BIENVENIDA -->
-    <section id="screen-welcome" class="screen active">
-      <div class="welcome-illustration">
-        <div class="welcome-flower"></div>
-        <div class="welcome-star"></div>
-        <div class="welcome-cloud"></div>
-      </div>
+<div id="app">
+  <!-- 01. BIENVENIDA -->
+  <section id="screen-welcome" class="screen active">
+    <div class="welcome-decoration">
+      <div class="w-flower"></div>
+      <div class="w-star"></div>
+      <div class="w-cloud"></div>
+      <div class="w-scribble"></div>
+    </div>
 
-      <div class="welcome-card paper-card">
-        <div class="welcome-logo">ALMA</div>
-        <div class="welcome-claim">Un universo para sentir</div>
-        <p class="welcome-text">
-          ¡Hola! Qué lindo que estés acá.<br>
-          ¿Exploramos juntos?
-        </p>
-        <button class="btn" data-nav="home">Entrar a mi universo</button>
-      </div>
+    <div class="welcome-card paper">
+      <div class="welcome-logo">ALMA</div>
+      <div class="welcome-claim">Un universo para sentir</div>
+      <p class="welcome-text">
+        ¡Hola! Qué lindo que estés acá.<br>
+        ¿Exploramos juntos?
+      </p>
+      <button class="btn" data-nav="home">Entrar a mi universo</button>
+    </div>
 
-      <div class="guide-character" aria-hidden="true">
+    <div class="guide" aria-hidden="true">
+      <div class="guide-face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. UNIVERSO PRINCIPAL -->
+  <section id="screen-home" class="screen">
+    <header class="home-header">
+      <div class="top-bar">
+        <div class="logo-mini">ALMA</div>
+        <button class="audio-toggle" id="audio-toggle">
+          <div class="audio-dot"></div>
+          <span>Sonidos</span>
+        </button>
+      </div>
+      <h1>Un universo para sentir</h1>
+      <p class="home-sub">
+        Toca y recorre este paisaje ilustrado. Cada rincón guarda un mundo de emociones.
+      </p>
+    </header>
+
+    <main class="worldscape">
+      <!-- Elementos del paisaje -->
+      <div class="layer layer-sky"></div>
+      <div class="layer layer-hills"></div>
+      <div class="layer layer-river"></div>
+      <div class="layer layer-path"></div>
+      <div class="layer layer-cloud-big"></div>
+      <div class="layer layer-sun"></div>
+      <div class="tiny-house"></div>
+      <div class="tiny-refuge"></div>
+      <div class="tiny-forest"></div>
+      <div class="tiny-garden"></div>
+      <div class="tiny-mountain"></div>
+
+      <!-- Entrada Mi Rincón -->
+      <button class="corner-entry" data-nav="corner">
+        <div class="corner-icon"></div>
+        <span>Mi Rincón</span>
+      </button>
+
+      <!-- Mundos como lugares del paisaje (no grid) -->
+      <button class="spot spot-alegria" data-nav="world-alegria">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--amarillo);"></div>
+          <span class="spot-title">Alegría</span>
+        </div>
+        <span class="spot-sub">Jardín de flores luminosas</span>
+      </button>
+
+      <button class="spot spot-tristeza" data-nav="world-tristeza">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--azul);"></div>
+          <span class="spot-title">Tristeza</span>
+        </div>
+        <span class="spot-sub">Un rincón de lluvia suave</span>
+      </button>
+
+      <button class="spot spot-enojo" data-nav="world-enojo">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--rosa);"></div>
+          <span class="spot-title">Enojo</span>
+        </div>
+        <span class="spot-sub">Montaña que se expande</span>
+      </button>
+
+      <button class="spot spot-miedo" data-nav="world-miedo">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--azul);"></div>
+          <span class="spot-title">Miedo</span>
+        </div>
+        <span class="spot-sub">Bosque con pequeñas luces</span>
+      </button>
+
+      <button class="spot spot-calma" data-nav="world-calma">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--verde);"></div>
+          <span class="spot-title">Calma</span>
+        </div>
+        <span class="spot-sub">Jardín junto al agua</span>
+      </button>
+
+      <button class="spot spot-sorpresa" data-nav="world-sorpresa">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--amarillo);"></div>
+          <span class="spot-title">Sorpresa</span>
+        </div>
+        <span class="spot-sub">Objetos inesperados</span>
+      </button>
+
+      <button class="spot spot-verguenza" data-nav="world-verguenza">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--rosa);"></div>
+          <span class="spot-title">Vergüenza</span>
+        </div>
+        <span class="spot-sub">Escondites suaves</span>
+      </button>
+
+      <button class="spot spot-amor" data-nav="world-amor">
+        <div class="spot-row">
+          <div class="spot-badge" style="background: var(--rosa);"></div>
+          <span class="spot-title">Amor y cariño</span>
+        </div>
+        <span class="spot-sub">Flores, abrazos y gestos</span>
+      </button>
+
+      <!-- Personaje guía flotando en el universo -->
+      <div class="guide" aria-hidden="true">
         <div class="guide-face">
           <div class="eye left"></div>
           <div class="eye right"></div>
           <div class="mouth"></div>
         </div>
       </div>
-    </section>
+    </main>
+  </section>
 
-    <!-- 02. UNIVERSO PRINCIPAL -->
-    <section id="screen-home" class="screen">
-      <header class="home-header">
-        <div class="top-bar">
-          <div class="logo-mini">ALMA</div>
-          <div class="top-bar-right">
-            <button class="audio-toggle" id="audio-toggle">
-              <div class="audio-indicator"></div>
-              <span>Sonidos</span>
-            </button>
-          </div>
-        </div>
-        <h1>Un universo para sentir</h1>
-        <p class="home-subtitle">
-          Toca los lugares del paisaje para explorar distintos mundos de emociones.
-        </p>
-      </header>
+  <!-- 06. MUNDO ALEGRÍA -->
+  <section id="screen-world-alegria" class="screen" data-world="alegria">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
 
-      <main class="home-universe">
-        <!-- Capas del paisaje -->
-        <div class="home-layer home-sky"></div>
-        <div class="home-layer home-hills"></div>
-        <div class="home-layer home-river"></div>
-        <div class="home-layer home-path"></div>
-        <div class="home-layer home-sun"></div>
-        <div class="home-layer home-cloud"></div>
+    <header class="world-header">
+      <h2 style="color: var(--amarillo);">Alegría</h2>
+      <p class="world-sub">
+        Un mundo luminoso, lleno de flores, juegos y pequeñas chispas que se encienden al tocar.
+      </p>
+    </header>
 
-        <!-- Lugares / Mundos interactivos -->
-        <button class="world-spot world-alegria" data-nav="world-alegria">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--amarillo);"></div>
-            <span class="world-spot-title">Alegría</span>
-          </div>
-          <div class="world-spot-desc">Un jardín que florece</div>
-        </button>
-
-        <button class="world-spot world-tristeza" data-nav="world-tristeza">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--azul);"></div>
-            <span class="world-spot-title">Tristeza</span>
-          </div>
-          <div class="world-spot-desc">Un rincón lluvioso</div>
-        </button>
-
-        <button class="world-spot world-enojo" data-nav="world-enojo">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--rosa);"></div>
-            <span class="world-spot-title">Enojo</span>
-          </div>
-          <div class="world-spot-desc">Montañas que se expanden</div>
-        </button>
-
-        <button class="world-spot world-miedo" data-nav="world-miedo">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--azul);"></div>
-            <span class="world-spot-title">Miedo</span>
-          </div>
-          <div class="world-spot-desc">Un bosque con luces</div>
-        </button>
-
-        <button class="world-spot world-calma" data-nav="world-calma">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--verde);"></div>
-            <span class="world-spot-title">Calma</span>
-          </div>
-          <div class="world-spot-desc">Un jardín junto al agua</div>
-        </button>
-
-        <button class="world-spot world-sorpresa" data-nav="world-sorpresa">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--amarillo);"></div>
-            <span class="world-spot-title">Sorpresa</span>
-          </div>
-          <div class="world-spot-desc">Objetos inesperados</div>
-        </button>
-
-        <button class="world-spot world-verguenza" data-nav="world-verguenza">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--rosa);"></div>
-            <span class="world-spot-title">Vergüenza</span>
-          </div>
-          <div class="world-spot-desc">Escondites suaves</div>
-        </button>
-
-        <button class="world-spot world-amor" data-nav="world-amor">
-          <div class="world-spot-row">
-            <div class="world-spot-badge" style="background: var(--rosa);"></div>
-            <span class="world-spot-title">Amor y cariño</span>
-          </div>
-          <div class="world-spot-desc">Un lugar de abrazos</div>
-        </button>
-
-        <!-- Botón Mi Rincón -->
-        <button class="corner-button" data-nav="corner">
-          <div class="corner-sticker"></div>
-          <span>Mi Rincón</span>
-        </button>
-
-        <!-- Personaje guía flotante -->
-        <div class="guide-character" aria-hidden="true" style="bottom: 22px; right: 16px;">
-          <div class="guide-face">
+    <section class="world-intro paper" style="background:#FFF7D9;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--amarillo);">
+          <div class="face">
             <div class="eye left"></div>
             <div class="eye right"></div>
             <div class="mouth"></div>
           </div>
         </div>
-      </main>
-    </section>
-
-    <!-- 06. MUNDO: ALEGRÍA -->
-    <section id="screen-world-alegria" class="screen world-screen" data-world="alegria">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--amarillo);">Alegría</h2>
-        <p class="world-tagline">Un mundo luminoso que florece con cada toque.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background: #FFF6DD;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--amarillo);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              A veces, el corazón parece llenarse de lucecitas. ¿Querés descubrir qué las hace brillar?
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="alegria-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="alegria-stage" class="world-stage-illustration" style="background: linear-gradient(180deg,#FFF6DD,#FFE8F0);">
-          <!-- Escenario exploratorio -->
-          <div class="stage-bubble large float" style="top:8%; left:20%; border-color: rgba(255,179,193,0.9);"></div>
-          <div class="stage-bubble medium float" style="top:16%; right:18%; border-color: rgba(255,223,102,0.9); animation-delay:1s;"></div>
-          <div class="stage-bubble small float" style="top:40%; left:8%; border-color: rgba(171,230,95,0.9); animation-delay:1.8s;"></div>
-
-          <div class="stage-element" data-burst="garden" style="bottom:14%; left:12%; background: rgba(255,223,102,0.95);">
-            Hacer florecer
-          </div>
-          <div class="stage-element" data-burst="celebrate" style="bottom:28%; right:10%; background: rgba(255,179,193,0.95);">
-            Pequeña celebración
-          </div>
-          <div class="stage-element" data-burst="daily" style="top:46%; left:50%; transform: translateX(-50%); background: rgba(254,247,232,0.96);">
-            Cosas que dan alegría
-          </div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#FFF7E8;">
-        <div class="activity-title">Tu jardín de alegría</div>
-        <p style="font-size:0.9rem;">
-          Toca el escenario para hacer aparecer pequeñas flores y rayitos de luz. Podés crear tu propio jardín
-          de alegría, lleno de detalles que te gusten.
-        </p>
-      </section>
-
-      <footer class="world-footer">
-        <p>Podés volver cuando quieras a hacer florecer este lugar.</p>
-      </footer>
-    </section>
-
-    <!-- MUNDO: TRISTEZA -->
-    <section id="screen-world-tristeza" class="screen world-screen" data-world="tristeza">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--azul);">Tristeza</h2>
-        <p class="world-tagline">Un rincón tranquilo donde la lluvia acompaña.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background:#E1ECFF;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--azul);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              Hay días en los que todo parece un poquito más gris. Está bien sentirlo. Podemos quedarnos un ratito acá.
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="tristeza-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="tristeza-stage" class="world-stage-illustration" style="background: linear-gradient(180deg,#DEE9FF,#F5E9D0);">
-          <!-- Gotas -->
-          <div class="stage-element" data-burst="rain" style="top:16%; left:18%; background: rgba(109,150,229,0.95); color:#FFF;">
-            Tocar gotas
-          </div>
-          <div class="stage-element" data-burst="shelter" style="bottom:20%; left:10%; background: rgba(254,247,232,0.96);">
-            Refugio suave
-          </div>
-          <div class="stage-element" data-burst="cloud" style="top:44%; right:10%; background: rgba(254,247,232,0.96);">
-            Crear una nube
-          </div>
-
-          <!-- Nubes de fondo -->
-          <div class="stage-bubble medium float" style="top:8%; right:26%; border-color: rgba(109,150,229,0.8);"></div>
-          <div class="stage-bubble large float" style="top:26%; left:30%; border-color: rgba(109,150,229,0.7); animation-delay:1.5s;"></div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#F0F4FF;">
-        <div class="activity-title">Tu nube-refugio</div>
-        <p style="font-size:0.9rem;">
-          Podés imaginar una nube suave donde dibujás formas, colores o pequeñas cosas que te acompañan cuando estás triste.
-        </p>
-      </section>
-
-      <footer class="world-footer">
-        <p>Está bien sentir tristeza. Este lugar te espera siempre que lo necesites.</p>
-      </footer>
-    </section>
-
-    <!-- MUNDO: ENOJO -->
-    <section id="screen-world-enojo" class="screen world-screen" data-world="enojo">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--rosa);">Enojo</h2>
-        <p class="world-tagline">Formas que se agrandan, se achican y encuentran su lugar.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background:#FFE2EB;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--rosa);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              A veces sentimos que algo explota por dentro. Nuestro enojo también quiere decir algo.
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="enojo-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="enojo-stage" class="world-stage-illustration" style="background: linear-gradient(180deg,#FFE2EB,#F5E9D0);">
-          <div class="stage-element" data-burst="expand" style="top:18%; left:16%; background:#FFB3C1;">
-            Expandir
-          </div>
-          <div class="stage-element" data-burst="contract" style="top:44%; right:14%; background:#F5E9D0;">
-            Encoger
-          </div>
-          <div class="stage-element" data-burst="draw" style="bottom:16%; left:50%; transform:translateX(-50%); background:#FFF7E8;">
-            Trazos intensos
-          </div>
-
-          <div class="stage-bubble large float" style="bottom:8%; left:14%; border-color: rgba(149,100,64,0.7);"></div>
-          <div class="stage-bubble medium float" style="top:30%; right:32%; border-color: rgba(255,179,193,0.9); animation-delay:1s;"></div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#FFECE6;">
-        <div class="activity-title">Formas que cambian</div>
-        <p style="font-size:0.9rem;">
-          Toca las formas para que crezcan, se achiquen y cambien. Podés imaginar que tu enojo también se transforma.
-        </p>
-      </section>
-
-      <footer class="world-footer">
-        <p>No hay emociones malas. Este espacio es para mirar tu enojo con cuidado.</p>
-      </footer>
-    </section>
-
-    <!-- MUNDO: MIEDO -->
-    <section id="screen-world-miedo" class="screen world-screen" data-world="miedo">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--azul);">Miedo</h2>
-        <p class="world-tagline">Un bosque misterioso, suave y lleno de pequeñas luces.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background:#D9E4FF;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--azul);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              A veces, lo desconocido nos da un poquito de miedo. ¿Y si exploramos despacito?
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="miedo-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="miedo-stage" class="world-stage-illustration" style="background: radial-gradient(circle at top, #6D96E5, #243A73);">
-          <div class="stage-element" data-burst="light" style="bottom:14%; left:12%; background: rgba(255,223,102,0.95);">
-            Encender luces
-          </div>
-          <div class="stage-element" data-burst="behind" style="top:34%; right:12%; background: rgba(254,247,232,0.95);">
-            Mirar despacito
-          </div>
-          <div class="stage-element" data-burst="path" style="bottom:28%; left:50%; transform:translateX(-50%); background: rgba(109,150,229,0.95); color:#FFF;">
-            Camino de estrellas
-          </div>
-
-          <div class="stage-bubble small float" style="top:22%; left:18%; border-color: rgba(255,223,102,0.9);"></div>
-          <div class="stage-bubble medium float" style="top:18%; right:22%; border-color: rgba(255,223,102,0.8); animation-delay:1s;"></div>
-          <div class="stage-bubble medium float" style="bottom:18%; right:32%; border-color: rgba(255,223,102,0.8); animation-delay:2s;"></div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#E7EEFF;">
-        <div class="activity-title">Luces en el bosque</div>
-        <p style="font-size:0.9rem;">
-          Toca las lucecitas para encender caminos y rincones. Podés imaginar que cada luz es algo que te acompaña.
-        </p>
-      </section>
-
-      <footer class="world-footer">
-        <p>Tu miedo también tiene un lugar seguro para explorarse con calma.</p>
-      </footer>
-    </section>
-
-    <!-- MUNDO: CALMA -->
-    <section id="screen-world-calma" class="screen world-screen" data-world="calma">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--verde);">Calma</h2>
-        <p class="world-tagline">Un jardín suave junto al agua, para hacer una pausa.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background:#E9F7DE;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--verde);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              Podemos hacer una pausa, respirar y escuchar un poquito lo que pasa a nuestro alrededor.
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="calma-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="calma-stage" class="world-stage-illustration" style="background: linear-gradient(180deg,#E1F4D9,#DDEEFF);">
-          <div class="stage-element" data-burst="water" style="bottom:18%; right:10%; background: rgba(109,150,229,0.9); color:#FFF;">
-            Agua tranquila
-          </div>
-          <div class="stage-element" data-burst="observe" style="top:20%; left:12%; background:#FEF7E8;">
-            Observar suave
-          </div>
-
-          <div class="breathing-flower" id="breathing-flower">
-            <div class="breathing-core"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#EDF9E4;">
-        <div class="activity-title">Respirar con la flor</div>
-        <p class="breathing-instruction">
-          Mira la flor que se abre y se cierra. Podés respirar profundo cuando crece...<br>
-          y soltar el aire cuando vuelve a hacerse chiquita.
-        </p>
-        <button class="btn-small btn-secondary" id="breathing-toggle">
-          Iniciar / Pausar respiración
-        </button>
-      </section>
-
-      <footer class="world-footer">
-        <p>La calma también tiene un lugar al que podés volver cuando quieras.</p>
-      </footer>
-    </section>
-
-    <!-- MUNDO: SORPRESA -->
-    <section id="screen-world-sorpresa" class="screen world-screen" data-world="sorpresa">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--amarillo);">Sorpresa</h2>
-        <p class="world-tagline">Cosas que aparecen de repente y cambian de forma.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background:#FFF7CE;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--amarillo);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              ¡Ups! ¡Algo inesperado apareció! ¿Qué será?
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="sorpresa-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="sorpresa-stage" class="world-stage-illustration" style="background: linear-gradient(180deg,#FFF7CE,#FFE9D0);">
-          <div class="stage-element" data-burst="box1" style="bottom:16%; left:16%; background:#FEF7E8;">
-            Caja sorpresa
-          </div>
-          <div class="stage-element" data-burst="box2" style="bottom:26%; right:16%; background:#FFDF66;">
-            ¿Qué hay acá?
-          </div>
-          <div class="stage-element" data-burst="transform" style="top:26%; left:50%; transform:translateX(-50%); background:#FFB3C1;">
-            Forma cambiante
-          </div>
-
-          <div class="stage-bubble medium float" style="top:16%; left:20%; border-color: rgba(255,223,102,0.9);"></div>
-          <div class="stage-bubble small float" style="top:10%; right:24%; border-color: rgba(255,179,193,0.9); animation-delay:1s;"></div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#FFF8E1;">
-        <div class="activity-title">Abrir y descubrir</div>
-        <p style="font-size:0.9rem;">
-          Toca las cajas y objetos para ver qué aparece. Cada toque puede traer algo distinto.
-        </p>
-      </section>
-
-      <footer class="world-footer">
-        <p>La sorpresa también puede ser una puerta a algo nuevo.</p>
-      </footer>
-    </section>
-
-    <!-- MUNDO: VERGÜENZA -->
-    <section id="screen-world-verguenza" class="screen world-screen" data-world="verguenza">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--rosa);">Vergüenza</h2>
-        <p class="world-tagline">Escondites suaves, flores y cortinas que se abren despacito.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background:#FFE6F0;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--rosa);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              A veces queremos escondernos un poquito. No pasa nada. Podemos ir a nuestro ritmo.
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="verguenza-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="verguenza-stage" class="world-stage-illustration" style="background: linear-gradient(180deg,#FFE6F0,#F5E9D0);">
-          <div class="stage-element" data-burst="curtain" style="bottom:16%; left:16%; background:#FEF7E8;">
-            Abrir cortina
-          </div>
-          <div class="stage-element" data-burst="hide" style="bottom:30%; right:16%; background:#FFB3C1;">
-            Pequeño escondite
-          </div>
-          <div class="stage-element" data-burst="expression" style="top:26%; left:50%; transform:translateX(-50%); background:#FFE6F0;">
-            Cambiar expresión
-          </div>
-
-          <div class="stage-bubble small float" style="top:18%; left:22%; border-color: rgba(255,179,193,0.8);"></div>
-          <div class="stage-bubble medium float" style="top:8%; right:26%; border-color: rgba(245,233,208,0.8); animation-delay:1s;"></div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#FFF0F6;">
-        <div class="activity-title">Refugios delicados</div>
-        <p style="font-size:0.9rem;">
-          Podés descubrir pequeños rincones y jugar con las expresiones, sin apuro y sin tener que mostrar nada
-          que no quieras.
-        </p>
-      </section>
-
-      <footer class="world-footer">
-        <p>Tu forma de expresarte siempre está bien, a tu propio ritmo.</p>
-      </footer>
-    </section>
-
-    <!-- MUNDO: AMOR Y CARIÑO -->
-    <section id="screen-world-amor" class="screen world-screen" data-world="amor">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header class="world-header">
-        <h2 class="world-name" style="color: var(--rosa);">Amor y cariño</h2>
-        <p class="world-tagline">Flores, pequeños gestos y abrazos dibujados a mano.</p>
-      </header>
-
-      <div class="paper-card world-intro-card" style="background:#FFE8F1;">
-        <div class="world-intro-inner">
-          <div class="world-character" style="background: var(--rosa);">
-            <div class="face">
-              <div class="eye left"></div>
-              <div class="eye right"></div>
-              <div class="mouth"></div>
-            </div>
-          </div>
-          <div>
-            <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
-              El cariño puede aparecer en un abrazo, una palabra, una mirada o un pequeño gesto.
-            </p>
-            <button class="btn-small btn-secondary world-explore-btn" data-target-stage="amor-stage">
-              Explorar este mundo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <section class="world-stage">
-        <div id="amor-stage" class="world-stage-illustration" style="background: linear-gradient(180deg,#FFE8F1,#FFF7E0);">
-          <div class="stage-element" data-burst="gift" style="bottom:18%; left:16%; background:#FEF7E8;">
-            Crear regalo
-          </div>
-          <div class="stage-element" data-burst="flower" style="bottom:28%; right:16%; background:#FFB3C1;">
-            Flor para alguien
-          </div>
-          <div class="stage-element" data-burst="hug" style="top:26%; left:50%; transform:translateX(-50%); background:#FFF3DE;">
-            Personajes que se abrazan
-          </div>
-
-          <div class="stage-bubble small float" style="top:18%; left:20%; border-color: rgba(255,179,193,0.8);"></div>
-          <div class="stage-bubble medium float" style="top:10%; right:24%; border-color: rgba(255,223,102,0.8); animation-delay:1s;"></div>
-        </div>
-      </section>
-
-      <section class="paper-card activity-card" style="background:#FFF0F8;">
-        <div class="activity-title">Un pequeño gesto para alguien</div>
-        <p style="font-size:0.9rem;">
-          Podés imaginar una flor, un regalo o un dibujo para alguien que quieras. Cada toque en este mundo
-          puede ser una forma de decir “te quiero”.
-        </p>
-      </section>
-
-      <footer class="world-footer">
-        <p>El cariño también se dibuja, se imagina y se comparte.</p>
-      </footer>
-    </section>
-
-    <!-- 08. MI RINCÓN -->
-    <section id="screen-corner" class="screen">
-      <div class="back-row">
-        <button class="chip-nav" data-nav="home">
-          <div class="nav-badge"></div>
-          <span>Volver al universo</span>
-        </button>
-      </div>
-
-      <header style="margin-bottom:10px;">
-        <h2 style="font-size:1.5rem;">Mi Rincón</h2>
-        <p style="font-size:0.95rem;">
-          Un espacio libre para dibujar, crear y jugar con colores y formas. No hay objetivos que cumplir,
-          solo explorar.
-        </p>
-      </header>
-
-      <div class="corner-layout">
-        <div class="paper-card">
-          <h3 style="font-size:1.1rem; margin-bottom:6px;">Herramientas</h3>
-          <p style="font-size:0.9rem; margin-bottom:8px;">
-            Elegí un color, un grosor y, si querés, agregá pequeños stickers del universo ALMA.
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            A veces, el corazón parece llenarse de lucecitas. ¿Querés descubrir qué las hace brillar?
           </p>
-
-          <div class="toolbar">
-            <div class="toolbar-group">
-              <span style="font-size:0.8rem; font-weight:700;">Colores:</span>
-              <div class="color-dot" data-color="#956440" style="background:var(--marron);"></div>
-              <div class="color-dot" data-color="#FFB3C1" style="background:var(--rosa);"></div>
-              <div class="color-dot" data-color="#FFDF66" style="background:var(--amarillo);"></div>
-              <div class="color-dot" data-color="#ABE65F" style="background:var(--verde);"></div>
-              <div class="color-dot" data-color="#6D96E5" style="background:var(--azul);"></div>
-            </div>
-
-            <div class="toolbar-group">
-              <span style="font-size:0.8rem; font-weight:700;">Pincel:</span>
-              <button class="brush-size" data-size="3">1</button>
-              <button class="brush-size" data-size="6">2</button>
-              <button class="brush-size" data-size="10">3</button>
-            </div>
-          </div>
-
-          <div class="toolbar">
-            <div class="toolbar-group">
-              <button class="btn-small btn-secondary" id="eraser-toggle">Borrador</button>
-            </div>
-            <div class="toolbar-group">
-              <button class="btn-small btn-secondary" id="clear-canvas">Limpiar</button>
-              <button class="btn-small" id="save-canvas">Guardar</button>
-            </div>
-          </div>
-
-          <div>
-            <p style="font-size:0.85rem; font-weight:700; margin-bottom:4px;">Stickers:</p>
-            <div class="sticker-panel">
-              <div class="sticker flower" data-sticker="flower">
-                <div class="sticker-inner-shape"></div>
-              </div>
-              <div class="sticker star" data-sticker="star">
-                <div class="sticker-inner-shape"></div>
-              </div>
-              <div class="sticker cloud" data-sticker="cloud">
-                <div class="sticker-inner-shape"></div>
-              </div>
-              <div class="sticker creature" data-sticker="creature">
-                <div class="sticker-inner-shape"></div>
-              </div>
-            </div>
-            <p style="font-size:0.8rem; margin-top:6px;">
-              Toca un sticker y luego toca en el cuaderno para colocarlo.
-            </p>
-          </div>
-        </div>
-
-        <div class="canvas-wrapper">
-          <canvas id="drawing-canvas" width="600" height="400"></canvas>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="alegria-stage">
+            Explorar este jardín
+          </button>
         </div>
       </div>
     </section>
-  </div>
 
-  <script>
-    // Navegación simple entre pantallas
-    const screens = document.querySelectorAll('.screen');
+    <section class="world-stage">
+      <div id="alegria-stage" class="stage" style="background: linear-gradient(180deg,#FFF7D9,#FFE7F0);">
+        <!-- florecer -->
+        <div class="stage-element" data-action="bloom" style="bottom:18%; left:12%; background:#FFDF66;">
+          Hacer florecer
+        </div>
+        <!-- celebración -->
+        <div class="stage-element" data-action="celebrate" style="top:24%; right:10%; background:#FFB3C1;">
+          Celebración de colores
+        </div>
+        <!-- cosas cotidianas -->
+        <div class="stage-element" data-action="daily" style="top:50%; left:50%; transform:translateX(-50%); background:#FEF7E8;">
+          Cosas que dan alegría
+        </div>
 
-    function showScreen(id) {
-      screens.forEach(s => s.classList.remove('active'));
-      const screen = document.getElementById(id);
-      if (screen) screen.classList.add('active');
+        <!-- burbujas flotando -->
+        <div class="bubble large"  style="top:10%; left:18%; border-color: rgba(255,179,193,0.9);"></div>
+        <div class="bubble medium" style="top:16%; right:20%; border-color: rgba(255,223,102,0.9); animation-delay:1s;"></div>
+        <div class="bubble small"  style="bottom:16%; right:32%; border-color: rgba(171,230,95,0.9); animation-delay:2s;"></div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#FFF9E8;">
+      <div class="world-activity-title">Tu jardín de alegría</div>
+      <p style="font-size:0.9rem;">
+        Toca distintos lugares del jardín para hacer aparecer flores y lucecitas. Podés inventar tu propio
+        paisaje alegre, lleno de detalles que te hagan sonreír.
+      </p>
+    </section>
+
+    <div class="world-closing">
+      <p>Podés volver cuando quieras a hacer crecer este jardín.</p>
+    </div>
+  </section>
+
+  <!-- MUNDO TRISTEZA -->
+  <section id="screen-world-tristeza" class="screen" data-world="tristeza">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header class="world-header">
+      <h2 style="color: var(--azul);">Tristeza</h2>
+      <p class="world-sub">
+        Un rincón de lluvia suave, charcos y refugios donde la tristeza puede descansar un rato.
+      </p>
+    </header>
+
+    <section class="world-intro paper" style="background:#E0ECFF;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--azul);">
+          <div class="face">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            Hay días en los que todo parece un poquito más gris. Está bien sentirlo. Podemos quedarnos un ratito acá.
+          </p>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="tristeza-stage">
+            Explorar este rincón
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-stage">
+      <div id="tristeza-stage" class="stage" style="background: linear-gradient(180deg,#DDE8FF,#F5E9D0);">
+        <div class="stage-element" data-action="rain" style="top:18%; left:12%; background:#6D96E5; color:#FFF;">
+          Tocar gotas
+        </div>
+        <div class="stage-element" data-action="refuge" style="bottom:18%; left:8%; background:#FEF7E8;">
+          Refugio acogedor
+        </div>
+        <div class="stage-element" data-action="cloud-draw" style="top:46%; right:10%; background:#FEF7E8;">
+          Dibujar en una nube
+        </div>
+
+        <div class="bubble medium" style="top:10%; right:30%; border-color: rgba(109,150,229,0.8);"></div>
+        <div class="bubble large"  style="top:26%; left:34%; border-color: rgba(109,150,229,0.7); animation-delay:1.3s;"></div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#EFF3FF;">
+      <div class="world-activity-title">Tu nube-refugio</div>
+      <p style="font-size:0.9rem;">
+        Imagina una nube suave donde podés dibujar cosas que te abrazan cuando estás triste:
+        una manta, una historia, un lugar, una persona. Cada toque puede ser una pequeña forma
+        o color sobre esa nube.
+      </p>
+    </section>
+
+    <div class="world-closing">
+      <p>Tu tristeza también merece un lugar cuidadoso. Podés volver cada vez que quieras descansar acá.</p>
+    </div>
+  </section>
+
+  <!-- MUNDO ENOJO -->
+  <section id="screen-world-enojo" class="screen" data-world="enojo">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header class="world-header">
+      <h2 style="color: var(--rosa);">Enojo</h2>
+      <p class="world-sub">
+        Montañas, trazos y formas que se agrandan y se achican sin asustar, solo para mostrarse.
+      </p>
+    </header>
+
+    <section class="world-intro paper" style="background:#FFE2EB;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--rosa);">
+          <div class="face">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            A veces sentimos que algo explota por dentro. Nuestro enojo también quiere decir algo.
+          </p>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="enojo-stage">
+            Explorar este mundo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-stage">
+      <div id="enojo-stage" class="stage" style="background: linear-gradient(180deg,#FFE2EB,#F5E9D0);">
+        <div class="stage-element" data-action="expand" style="top:22%; left:12%; background:#FFB3C1;">
+          Expandir montaña
+        </div>
+        <div class="stage-element" data-action="contract" style="top:44%; right:12%; background:#FEF7E8;">
+          Encoger forma
+        </div>
+        <div class="stage-element" data-action="trace" style="bottom:16%; left:50%; transform:translateX(-50%); background:#FFF7E8;">
+          Dibujar trazos
+        </div>
+
+        <div class="bubble large" style="bottom:8%; left:18%; border-color: rgba(149,100,64,0.7);"></div>
+        <div class="bubble medium" style="top:30%; right:32%; border-color: rgba(255,179,193,0.9); animation-delay:1s;"></div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#FFECE6;">
+      <div class="world-activity-title">Formas que cambian</div>
+      <p style="font-size:0.9rem;">
+        Toca las formas para que crezcan, se achiquen y se transformen. Podés imaginar que tu enojo también
+        cambia de tamaño, y que incluso puede convertirse en un dibujo.
+      </p>
+    </section>
+
+    <div class="world-closing">
+      <p>No hay emociones malas. Este lugar es para mirar tu enojo con cuidado y curiosidad.</p>
+    </div>
+  </section>
+
+  <!-- MUNDO MIEDO -->
+  <section id="screen-world-miedo" class="screen" data-world="miedo">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header class="world-header">
+      <h2 style="color: var(--azul);">Miedo</h2>
+      <p class="world-sub">
+        Un bosque de sombras suaves y luces cálidas, misterioso pero seguro.
+      </p>
+    </header>
+
+    <section class="world-intro paper" style="background:#D9E4FF;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--azul);">
+          <div class="face">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            A veces, lo desconocido nos da un poquito de miedo. ¿Y si exploramos despacito?
+          </p>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="miedo-stage">
+            Entrar al bosque
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-stage">
+      <div id="miedo-stage" class="stage" style="background: radial-gradient(circle at top,#6D96E5,#243A73);">
+        <div class="stage-element" data-action="light" style="bottom:16%; left:10%; background:#FFDF66;">
+          Encender luces
+        </div>
+        <div class="stage-element" data-action="behind" style="top:34%; right:10%; background:#FEF7E8;">
+          Mirar despacito
+        </div>
+        <div class="stage-element" data-action="path" style="bottom:26%; left:50%; transform:translateX(-50%); background:#6D96E5; color:#FFF;">
+          Camino de estrellas
+        </div>
+
+        <div class="bubble small"  style="top:22%; left:18%; border-color: rgba(255,223,102,0.9);"></div>
+        <div class="bubble medium" style="top:16%; right:22%; border-color: rgba(255,223,102,0.8); animation-delay:1s;"></div>
+        <div class="bubble medium" style="bottom:20%; right:30%; border-color: rgba(255,223,102,0.8); animation-delay:2s;"></div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#E7EEFF;">
+      <div class="world-activity-title">Luces en el bosque</div>
+      <p style="font-size:0.9rem;">
+        Toca las lucecitas para encender caminos y rincones. Podés imaginar que cada luz es algo que te acompaña
+        cuando algo te da miedo.
+      </p>
+    </section>
+
+    <div class="world-closing">
+      <p>Este bosque te espera cada vez que quieras explorar lo desconocido con suavidad.</p>
+    </div>
+  </section>
+
+  <!-- MUNDO CALMA -->
+  <section id="screen-world-calma" class="screen" data-world="calma">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header class="world-header">
+      <h2 style="color: var(--verde);">Calma</h2>
+      <p class="world-sub">
+        Un jardín quieto junto al agua, donde todo se mueve despacito.
+      </p>
+    </header>
+
+    <section class="world-intro paper" style="background:#E9F7DE;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--verde);">
+          <div class="face">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            Podemos hacer una pausa, respirar y escuchar un poquito lo que pasa a nuestro alrededor.
+          </p>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="calma-stage">
+            Entrar al jardín
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-stage">
+      <div id="calma-stage" class="stage" style="background: linear-gradient(180deg,#E1F4D9,#DDEEFF);">
+        <div class="stage-element" data-action="water" style="bottom:18%; right:10%; background:#6D96E5; color:#FFF;">
+          Agua tranquila
+        </div>
+        <div class="stage-element" data-action="observe" style="top:18%; left:10%; background:#FEF7E8;">
+          Observar suave
+        </div>
+
+        <div class="breathing-flower" id="breathing-flower">
+          <div class="breathing-core"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#EDF9E4;">
+      <div class="world-activity-title">Respirar con la flor</div>
+      <p style="font-size:0.9rem; margin-bottom:6px;">
+        Mira la flor que se abre y se cierra. Podés respirar profundo cuando crece, y soltar el aire despacito
+        cuando vuelve a hacerse chiquita.
+      </p>
+      <button class="btn-small btn-secondary" id="breathing-toggle">
+        Iniciar / Pausar la flor
+      </button>
+    </section>
+
+    <div class="world-closing">
+      <p>La calma también tiene un lugar propio al que podés volver cuando quieras.</p>
+    </div>
+  </section>
+
+  <!-- MUNDO SORPRESA -->
+  <section id="screen-world-sorpresa" class="screen" data-world="sorpresa">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header class="world-header">
+      <h2 style="color: var(--amarillo);">Sorpresa</h2>
+      <p class="world-sub">
+        Cajas, objetos que aparecen de repente y formas que cambian sin avisar.
+      </p>
+    </header>
+
+    <section class="world-intro paper" style="background:#FFF7CE;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--amarillo);">
+          <div class="face">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            ¡Ups! ¡Algo inesperado apareció! ¿Qué será?
+          </p>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="sorpresa-stage">
+            Abrir las sorpresas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-stage">
+      <div id="sorpresa-stage" class="stage" style="background: linear-gradient(180deg,#FFF7CE,#FFE9D0);">
+        <div class="stage-element" data-action="box1" style="bottom:18%; left:12%; background:#FEF7E8;">
+          Caja 1
+        </div>
+        <div class="stage-element" data-action="box2" style="bottom:26%; right:12%; background:#FFDF66;">
+          Caja 2
+        </div>
+        <div class="stage-element" data-action="transform" style="top:26%; left:50%; transform:translateX(-50%); background:#FFB3C1;">
+          Cambiar forma
+        </div>
+
+        <div class="bubble medium" style="top:16%; left:20%; border-color: rgba(255,223,102,0.9);"></div>
+        <div class="bubble small"  style="top:10%; right:24%; border-color: rgba(255,179,193,0.9); animation-delay:1s;"></div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#FFF8E1;">
+      <div class="world-activity-title">Abrir y descubrir</div>
+      <p style="font-size:0.9rem;">
+        Toca las cajas para ver qué aparece cada vez. Un mismo lugar puede traer sorpresas distintas.
+      </p>
+    </section>
+
+    <div class="world-closing">
+      <p>La sorpresa también puede ser una puerta a algo nuevo que todavía no conocías.</p>
+    </div>
+  </section>
+
+  <!-- MUNDO VERGÜENZA -->
+  <section id="screen-world-verguenza" class="screen" data-world="verguenza">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header class="world-header">
+      <h2 style="color: var(--rosa);">Vergüenza</h2>
+      <p class="world-sub">
+        Escondites, cortinas y flores que se muestran solo cuando se sienten listas.
+      </p>
+    </header>
+
+    <section class="world-intro paper" style="background:#FFE6F0;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--rosa);">
+          <div class="face">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            A veces queremos escondernos un poquito. No pasa nada. Podemos ir a nuestro ritmo.
+          </p>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="verguenza-stage">
+            Buscar escondites
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-stage">
+      <div id="verguenza-stage" class="stage" style="background: linear-gradient(180deg,#FFE6F0,#F5E9D0);">
+        <div class="stage-element" data-action="curtain" style="bottom:16%; left:12%; background:#FEF7E8;">
+          Abrir cortina
+        </div>
+        <div class="stage-element" data-action="hide" style="bottom:28%; right:12%; background:#FFB3C1;">
+          Pequeño escondite
+        </div>
+        <div class="stage-element" data-action="expression" style="top:26%; left:50%; transform:translateX(-50%); background:#FFE6F0;">
+          Cambiar expresión
+        </div>
+
+        <div class="bubble small"  style="top:18%; left:22%; border-color: rgba(255,179,193,0.8);"></div>
+        <div class="bubble medium" style="top:8%; right:26%; border-color: rgba(245,233,208,0.8); animation-delay:1s;"></div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#FFF0F6;">
+      <div class="world-activity-title">Refugios delicados</div>
+      <p style="font-size:0.9rem;">
+        Podés descubrir pequeños rincones y cambiar suavemente la expresión del personaje.
+        Cada uno tiene su propia forma de mostrarse, y todas son válidas.
+      </p>
+    </section>
+
+    <div class="world-closing">
+      <p>Tu forma de expresarte está bien tal como es, sin apuro.</p>
+    </div>
+  </section>
+
+  <!-- MUNDO AMOR Y CARIÑO -->
+  <section id="screen-world-amor" class="screen" data-world="amor">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header class="world-header">
+      <h2 style="color: var(--rosa);">Amor y cariño</h2>
+      <p class="world-sub">
+        Flores, corazones dibujados a mano y pequeños gestos que dicen “te quiero”.
+      </p>
+    </header>
+
+    <section class="world-intro paper" style="background:#FFE8F1;">
+      <div class="world-intro-inner">
+        <div class="world-creature" style="background: var(--rosa);">
+          <div class="face">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">
+            El cariño puede aparecer en un abrazo, una palabra, una mirada o un pequeño gesto.
+          </p>
+          <button class="btn-small btn-secondary world-explore-btn" data-target-stage="amor-stage">
+            Crear un gesto
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-stage">
+      <div id="amor-stage" class="stage" style="background: linear-gradient(180deg,#FFE8F1,#FFF7E0);">
+        <div class="stage-element" data-action="gift" style="bottom:18%; left:12%; background:#FEF7E8;">
+          Pequeño regalo
+        </div>
+        <div class="stage-element" data-action="flower" style="bottom:28%; right:12%; background:#FFB3C1;">
+          Flor para alguien
+        </div>
+        <div class="stage-element" data-action="hug" style="top:26%; left:50%; transform:translateX(-50%); background:#FFF3DE;">
+          Personajes que se abrazan
+        </div>
+
+        <div class="bubble small"  style="top:18%; left:20%; border-color: rgba(255,179,193,0.8);"></div>
+        <div class="bubble medium" style="top:10%; right:24%; border-color: rgba(255,223,102,0.8); animation-delay:1s;"></div>
+      </div>
+    </section>
+
+    <section class="world-activity paper" style="background:#FFF0F8;">
+      <div class="world-activity-title">Un gesto para alguien</div>
+      <p style="font-size:0.9rem;">
+        Cada toque puede ser una flor, un corazón o un regalo imaginario para alguien que quieras. No hace falta
+        mostrarlo: alcanza con imaginarlo.
+      </p>
+    </section>
+
+    <div class="world-closing">
+      <p>El cariño también se dibuja y se inventa. Podés volver cada vez que quieras regalar algo desde acá.</p>
+    </div>
+  </section>
+
+  <!-- 08. MI RINCÓN -->
+  <section id="screen-corner" class="screen">
+    <div class="back-row">
+      <button class="chip-nav" data-nav="home">
+        <div class="chip-circle"></div><span>Volver al universo</span>
+      </button>
+    </div>
+
+    <header style="margin-bottom:10px;">
+      <h2>Mi Rincón</h2>
+      <p style="font-size:0.95rem;">
+        Un cuaderno ilustrado para que dibujes, mezcles colores, uses stickers y crees tu propio pedacito de ALMA.
+        Acá no hay objetivos: solo explorar.
+      </p>
+    </header>
+
+    <div class="corner-layout">
+      <div class="paper">
+        <h3>Herramientas</h3>
+        <p style="font-size:0.9rem; margin-bottom:8px;">
+          Elegí un color, un grosor y, si querés, agregá pequeñas flores, estrellas, nubes y criaturas.
+        </p>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span style="font-size:0.8rem; font-weight:700;">Colores:</span>
+            <div class="color-dot" data-color="#956440" style="background:#956440;"></div>
+            <div class="color-dot" data-color="#FFB3C1" style="background:#FFB3C1;"></div>
+            <div class="color-dot" data-color="#FFDF66" style="background:#FFDF66;"></div>
+            <div class="color-dot" data-color="#ABE65F" style="background:#ABE65F;"></div>
+            <div class="color-dot" data-color="#6D96E5" style="background:#6D96E5;"></div>
+          </div>
+          <div class="toolbar-group">
+            <span style="font-size:0.8rem; font-weight:700;">Pincel:</span>
+            <button class="brush-size" data-size="3">1</button>
+            <button class="brush-size" data-size="6">2</button>
+            <button class="brush-size" data-size="10">3</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="btn-small btn-secondary" id="eraser-toggle">Borrador</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn-small btn-secondary" id="clear-canvas">Limpiar</button>
+            <button class="btn-small" id="save-canvas">Guardar</button>
+          </div>
+        </div>
+
+        <p style="font-size:0.85rem; font-weight:700; margin-top:4px;">Stickers:</p>
+        <div class="sticker-panel">
+          <div class="sticker flower" data-sticker="flower">
+            <div class="sticker-inner"></div>
+          </div>
+          <div class="sticker star" data-sticker="star">
+            <div class="sticker-inner"></div>
+          </div>
+          <div class="sticker cloud" data-sticker="cloud">
+            <div class="sticker-inner"></div>
+          </div>
+          <div class="sticker creature" data-sticker="creature">
+            <div class="sticker-inner"></div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; margin-top:4px;">
+          Toca un sticker y luego el cuaderno para colocarlo.
+        </p>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="drawing-canvas" width="600" height="400"></canvas>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Navegación entre pantallas
+  const screens = document.querySelectorAll('.screen');
+  function showScreen(id) {
+    screens.forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
       window.scrollTo(0, 0);
     }
+  }
 
-    document.addEventListener('click', (e) => {
-      const navTarget = e.target.closest('[data-nav]');
-      if (navTarget) {
-        const value = navTarget.getAttribute('data-nav');
-        if (value === 'home') {
-          showScreen('screen-home');
-        } else if (value === 'corner') {
-          showScreen('screen-corner');
-        } else if (value.startsWith('world-')) {
-          showScreen('screen-' + value);
-        }
-      }
-
-      // Botones "Explorar este mundo" que solo hacen focus visual (aquí ya se ve el escenario)
-      const exploreBtn = e.target.closest('.world-explore-btn');
-      if (exploreBtn) {
-        const id = exploreBtn.getAttribute('data-target-stage');
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }
-    });
-
-    // Inicial: si vienen de bienvenida, pasan a home
-    document.querySelectorAll('[data-nav="home"]').forEach(btn => {
-      // no extra config
-    });
-
-    // Audio toggle (solo estado visual; no cargamos audio real en esta primera versión)
-    const audioToggle = document.getElementById('audio-toggle');
-    if (audioToggle) {
-      audioToggle.addEventListener('click', () => {
-        audioToggle.classList.toggle('audio-off');
-      });
+  document.addEventListener('click', (e) => {
+    const navEl = e.target.closest('[data-nav]');
+    if (navEl) {
+      const nav = navEl.getAttribute('data-nav');
+      if (nav === 'home') showScreen('screen-home');
+      else if (nav === 'corner') showScreen('screen-corner');
+      else if (nav.startsWith('world-')) showScreen('screen-' + nav);
+      else if (nav === 'welcome') showScreen('screen-welcome');
     }
 
-    // 06. Interacciones suaves en los escenarios (pequeños "estallidos" visuales)
-    function createBurst(x, y, parent, color) {
-      const dot = document.createElement('div');
-      dot.style.position = 'absolute';
-      dot.style.width = '12px';
-      dot.style.height = '12px';
-      dot.style.borderRadius = '50%';
-      dot.style.border = '2px solid var(--marron)';
-      dot.style.background = color || '#FEF7E8';
-      dot.style.left = (x - parent.getBoundingClientRect().left - 6) + 'px';
-      dot.style.top = (y - parent.getBoundingClientRect().top - 6) + 'px';
-      dot.style.opacity = '0';
-      dot.style.transform = 'scale(0.3)';
-      dot.style.pointerEvents = 'none';
-      dot.style.transition = 'transform 0.5s ease-out, opacity 0.5s ease-out';
-      parent.appendChild(dot);
-      requestAnimationFrame(() => {
-        dot.style.opacity = '1';
-        dot.style.transform = 'scale(1.8)';
-      });
-      setTimeout(() => {
-        dot.style.opacity = '0';
-      }, 500);
-      setTimeout(() => {
-        parent.removeChild(dot);
-      }, 900);
+    const exploreBtn = e.target.closest('.world-explore-btn');
+    if (exploreBtn) {
+      const targetStageId = exploreBtn.getAttribute('data-target-stage');
+      const stageEl = document.getElementById(targetStageId);
+      if (stageEl) {
+        stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
+  });
 
-    document.querySelectorAll('.world-stage-illustration').forEach(stage => {
-      stage.addEventListener('click', e => {
-        // Click libre en el escenario genera un pequeño destello
-        if (!e.target.classList.contains('stage-element')) {
-          createBurst(e.clientX, e.clientY, stage, '#FEF7E8');
-        }
-      });
+  // Audio toggle (solo estado visual)
+  const audioToggle = document.getElementById('audio-toggle');
+  if (audioToggle) {
+    audioToggle.addEventListener('click', () => {
+      audioToggle.classList.toggle('audio-off');
     });
+  }
 
-    document.querySelectorAll('.stage-element').forEach(el => {
-      el.addEventListener('click', e => {
-        e.stopPropagation();
-        const parent = el.closest('.world-stage-illustration');
-        const r = el.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
+  // Microinteracción: pequeñas "chispas" en escenarios
+  function createSpark(x, y, parent, color) {
+    const spark = document.createElement('div');
+    spark.style.position = 'absolute';
+    spark.style.width = '12px';
+    spark.style.height = '12px';
+    spark.style.borderRadius = '50%';
+    spark.style.border = '2px solid var(--marron)';
+    spark.style.background = color || '#FEF7E8';
+    const rect = parent.getBoundingClientRect();
+    spark.style.left = (x - rect.left - 6) + 'px';
+    spark.style.top = (y - rect.top - 6) + 'px';
+    spark.style.opacity = '0';
+    spark.style.transform = 'scale(0.3)';
+    spark.style.pointerEvents = 'none';
+    spark.style.transition = 'transform 0.5s ease-out, opacity 0.5s ease-out';
+    parent.appendChild(spark);
 
-        // color según mundo/emoción
-        const worldSection = el.closest('.world-screen');
+    requestAnimationFrame(() => {
+      spark.style.opacity = '1';
+      spark.style.transform = 'scale(1.8)';
+    });
+    setTimeout(() => { spark.style.opacity = '0'; }, 450);
+    setTimeout(() => { parent.removeChild(spark); }, 900);
+  }
+
+  document.querySelectorAll('.stage').forEach(stage => {
+    stage.addEventListener('click', e => {
+      if (!e.target.classList.contains('stage-element')) {
+        const worldSection = stage.closest('.screen[data-world]');
         let color = '#FEF7E8';
         if (worldSection?.dataset.world === 'alegria') color = '#FFDF66';
         if (worldSection?.dataset.world === 'tristeza') color = '#6D96E5';
@@ -1752,236 +1715,234 @@
         if (worldSection?.dataset.world === 'sorpresa') color = '#FFDF66';
         if (worldSection?.dataset.world === 'verguenza') color = '#FFB3C1';
         if (worldSection?.dataset.world === 'amor') color = '#FFB3C1';
-
-        createBurst(cx, cy, parent, color);
-      });
-    });
-
-    // 05. Animación respiración flor (Calma)
-    const breathingFlower = document.getElementById('breathing-flower');
-    const breathingToggle = document.getElementById('breathing-toggle');
-    if (breathingFlower && breathingToggle) {
-      breathingToggle.addEventListener('click', () => {
-        breathingFlower.classList.toggle('animate');
-      });
-    }
-
-    // 08. MI RINCÓN — Canvas de dibujo
-    const canvas = document.getElementById('drawing-canvas');
-    const ctx = canvas.getContext('2d');
-    let drawing = false;
-    let currentColor = '#956440';
-    let brushSize = 6;
-    let erasing = false;
-
-    function setCanvasBackground() {
-      ctx.fillStyle = '#FFFDF7';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
-    setCanvasBackground();
-
-    // Herramientas
-    const colorDots = document.querySelectorAll('.color-dot');
-    const brushButtons = document.querySelectorAll('.brush-size');
-    const eraserToggle = document.getElementById('eraser-toggle');
-    const clearCanvasBtn = document.getElementById('clear-canvas');
-    const saveCanvasBtn = document.getElementById('save-canvas');
-
-    // Selección de color
-    colorDots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        colorDots.forEach(d => d.classList.remove('active'));
-        dot.classList.add('active');
-        currentColor = dot.getAttribute('data-color');
-        erasing = false;
-        if (eraserToggle) eraserToggle.classList.remove('active');
-      });
-    });
-    // activar primer color
-    if (colorDots[0]) colorDots[0].classList.add('active');
-
-    // Grosor
-    brushButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        brushButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        brushSize = parseInt(btn.getAttribute('data-size'), 10);
-      });
-    });
-    if (brushButtons[1]) brushButtons[1].classList.add('active');
-
-    // Borrador
-    if (eraserToggle) {
-      eraserToggle.addEventListener('click', () => {
-        erasing = !erasing;
-        eraserToggle.classList.toggle('active');
-      });
-    }
-
-    // Limpiar
-    if (clearCanvasBtn) {
-      clearCanvasBtn.addEventListener('click', () => {
-        setCanvasBackground();
-      });
-    }
-
-    // Guardar (descargar imagen)
-    if (saveCanvasBtn) {
-      saveCanvasBtn.addEventListener('click', () => {
-        const link = document.createElement('a');
-        link.download = 'mi_rincon_alma.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      });
-    }
-
-    // Ajustar tamaño responsivo manteniendo proporción
-    function resizeCanvas() {
-      const wrapper = canvas.parentElement;
-      const w = wrapper.clientWidth - 4;
-      const ratio = canvas.height / canvas.width;
-      const temp = document.createElement('canvas');
-      temp.width = canvas.width;
-      temp.height = canvas.height;
-      temp.getContext('2d').drawImage(canvas, 0, 0);
-      canvas.width = w;
-      canvas.height = w * ratio;
-      ctx.drawImage(temp, 0, 0, temp.width, temp.height, 0, 0, canvas.width, canvas.height);
-    }
-
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-    });
-    // pequeño delay para que layout esté listo
-    setTimeout(resizeCanvas, 200);
-
-    // Coordenadas relativas
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      if (e.touches) {
-        return {
-          x: e.touches[0].clientX - rect.left,
-          y: e.touches[0].clientY - rect.top
-        };
+        createSpark(e.clientX, e.clientY, stage, color);
       }
+    });
+  });
+
+  document.querySelectorAll('.stage-element').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      const parent = el.closest('.stage');
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const worldSection = el.closest('.screen[data-world]');
+      let color = '#FEF7E8';
+      if (worldSection?.dataset.world === 'alegria') color = '#FFDF66';
+      if (worldSection?.dataset.world === 'tristeza') color = '#6D96E5';
+      if (worldSection?.dataset.world === 'enojo') color = '#FFB3C1';
+      if (worldSection?.dataset.world === 'miedo') color = '#FFDF66';
+      if (worldSection?.dataset.world === 'calma') color = '#ABE65F';
+      if (worldSection?.dataset.world === 'sorpresa') color = '#FFDF66';
+      if (worldSection?.dataset.world === 'verguenza') color = '#FFB3C1';
+      if (worldSection?.dataset.world === 'amor') color = '#FFB3C1';
+      createSpark(cx, cy, parent, color);
+    });
+  });
+
+  // Flor de respiración (Calma)
+  const breathingFlower = document.getElementById('breathing-flower');
+  const breathingToggle = document.getElementById('breathing-toggle');
+  if (breathingFlower && breathingToggle) {
+    breathingToggle.addEventListener('click', () => {
+      breathingFlower.classList.toggle('animate');
+    });
+  }
+
+  // === MI RINCÓN: CANVAS ===
+  const canvas = document.getElementById('drawing-canvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+  let currentColor = '#956440';
+  let brushSize = 6;
+  let erasing = false;
+  let currentSticker = null;
+
+  function setCanvasBackground() {
+    ctx.fillStyle = '#FFFDF7';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  setCanvasBackground();
+
+  const colorDots = document.querySelectorAll('.color-dot');
+  colorDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      colorDots.forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      currentColor = dot.getAttribute('data-color');
+      erasing = false;
+      const et = document.getElementById('eraser-toggle');
+      if (et) et.classList.remove('active');
+    });
+  });
+  if (colorDots[0]) colorDots[0].classList.add('active');
+
+  const brushBtns = document.querySelectorAll('.brush-size');
+  brushBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      brushBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      brushSize = parseInt(btn.getAttribute('data-size'), 10);
+    });
+  });
+  if (brushBtns[1]) brushBtns[1].classList.add('active');
+
+  const eraserToggle = document.getElementById('eraser-toggle');
+  if (eraserToggle) {
+    eraserToggle.addEventListener('click', () => {
+      erasing = !erasing;
+      eraserToggle.classList.toggle('active');
+    });
+  }
+
+  const clearBtn = document.getElementById('clear-canvas');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => setCanvasBackground());
+  }
+
+  const saveBtn = document.getElementById('save-canvas');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'mi_rincon_alma.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  }
+
+  function resizeCanvas() {
+    const wrapper = canvas.parentElement;
+    const targetWidth = wrapper.clientWidth - 4;
+    const ratio = canvas.height / canvas.width;
+    const temp = document.createElement('canvas');
+    temp.width = canvas.width;
+    temp.height = canvas.height;
+    temp.getContext('2d').drawImage(canvas, 0, 0);
+    canvas.width = targetWidth;
+    canvas.height = targetWidth * ratio;
+    ctx.drawImage(temp, 0, 0, temp.width, temp.height, 0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  setTimeout(resizeCanvas, 200);
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches) {
       return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top
+        x: e.touches[0].clientX - rect.left,
+        y: e.touches[0].clientY - rect.top
       };
     }
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    };
+  }
 
-    function startDraw(e) {
-      e.preventDefault();
-      drawing = true;
-      const pos = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(pos.x, pos.y);
-    }
+  function startDraw(e) {
+    e.preventDefault();
+    drawing = true;
+    currentSticker = null; // si empezamos a dibujar, deseleccionamos sticker
+    document.querySelectorAll('.sticker').forEach(s => s.classList.remove('active'));
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  }
+  function draw(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const pos = getPos(e);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = brushSize;
+    ctx.strokeStyle = erasing ? '#FFFDF7' : currentColor;
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  }
+  function endDraw(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    drawing = false;
+    ctx.closePath();
+  }
 
-    function draw(e) {
-      if (!drawing) return;
-      e.preventDefault();
-      const pos = getPos(e);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = brushSize;
-      if (erasing) {
-        ctx.strokeStyle = '#FFFDF7';
-      } else {
-        ctx.strokeStyle = currentColor;
-      }
-      ctx.lineTo(pos.x, pos.y);
-      ctx.stroke();
-    }
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', endDraw);
+  canvas.addEventListener('mouseleave', endDraw);
+  canvas.addEventListener('touchstart', startDraw, { passive: false });
+  canvas.addEventListener('touchmove', draw, { passive: false });
+  canvas.addEventListener('touchend', endDraw, { passive: false });
 
-    function endDraw(e) {
-      if (!drawing) return;
-      e.preventDefault();
-      drawing = false;
-      ctx.closePath();
-    }
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('mouseup', endDraw);
-    canvas.addEventListener('mouseleave', endDraw);
-
-    canvas.addEventListener('touchstart', startDraw, { passive: false });
-    canvas.addEventListener('touchmove', draw, { passive: false });
-    canvas.addEventListener('touchend', endDraw, { passive: false });
-
-    // Stickers: seleccionar y colocar
-    let currentSticker = null;
-    document.querySelectorAll('.sticker').forEach(st => {
-      st.addEventListener('click', () => {
-        document.querySelectorAll('.sticker').forEach(s => s.classList.remove('active'));
-        st.classList.add('active');
-        currentSticker = st.getAttribute('data-sticker');
-      });
+  // Stickers
+  document.querySelectorAll('.sticker').forEach(st => {
+    st.addEventListener('click', () => {
+      document.querySelectorAll('.sticker').forEach(s => s.classList.remove('active'));
+      st.classList.add('active');
+      currentSticker = st.getAttribute('data-sticker');
     });
+  });
 
-    canvas.addEventListener('click', e => {
-      if (!currentSticker) return;
-      const pos = getPos(e);
-      const size = 30;
-      ctx.save();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#956440';
-      ctx.translate(pos.x, pos.y);
+  canvas.addEventListener('click', e => {
+    if (!currentSticker) return;
+    const pos = getPos(e);
+    const size = 30;
+    ctx.save();
+    ctx.translate(pos.x, pos.y);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#956440';
+    if (currentSticker === 'flower') {
       ctx.fillStyle = '#FFB3C1';
-      if (currentSticker === 'flower') {
-        ctx.fillStyle = '#FFB3C1';
-        ctx.beginPath();
-        ctx.arc(0, 0, size / 2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      } else if (currentSticker === 'star') {
-        ctx.fillStyle = '#FFDF66';
-        ctx.beginPath();
-        for (let i = 0; i < 5; i++) {
-          ctx.lineTo(
-            Math.cos((18 + i * 72) / 180 * Math.PI) * (size / 2),
-            -Math.sin((18 + i * 72) / 180 * Math.PI) * (size / 2)
-          );
-          ctx.lineTo(
-            Math.cos((54 + i * 72) / 180 * Math.PI) * (size / 4),
-            -Math.sin((54 + i * 72) / 180 * Math.PI) * (size / 4)
-          );
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (currentSticker === 'cloud') {
-        ctx.fillStyle = '#FEF7E8';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, size / 2, size / 3, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      } else if (currentSticker === 'creature') {
-        ctx.fillStyle = '#6D96E5';
-        ctx.beginPath();
-        ctx.arc(0, 0, size / 2.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // ojos
-        ctx.fillStyle = '#956440';
-        ctx.beginPath();
-        ctx.arc(-5, -3, 2, 0, Math.PI * 2);
-        ctx.arc(5, -3, 2, 0, Math.PI * 2);
-        ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, size/2, 0, Math.PI*2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (currentSticker === 'star') {
+      ctx.fillStyle = '#FFDF66';
+      ctx.beginPath();
+      for (let i=0;i<5;i++) {
+        ctx.lineTo(
+          Math.cos((18 + i*72)/180*Math.PI)*(size/2),
+          -Math.sin((18 + i*72)/180*Math.PI)*(size/2)
+        );
+        ctx.lineTo(
+          Math.cos((54 + i*72)/180*Math.PI)*(size/4),
+          -Math.sin((54 + i*72)/180*Math.PI)*(size/4)
+        );
       }
-      ctx.restore();
-    });
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (currentSticker === 'cloud') {
+      ctx.fillStyle = '#FEF7E8';
+      ctx.beginPath();
+      ctx.ellipse(0,0,size/2,size/3,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (currentSticker === 'creature') {
+      ctx.fillStyle = '#6D96E5';
+      ctx.beginPath();
+      ctx.arc(0,0,size/2.2,0,Math.PI*2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#956440';
+      ctx.beginPath();
+      ctx.arc(-5,-3,2,0,Math.PI*2);
+      ctx.arc( 5,-3,2,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
 
-    // Al entrar a Mi Rincón, ajustar canvas
-    const cornerScreen = document.getElementById('screen-corner');
-    const observer = new MutationObserver(() => {
-      if (cornerScreen.classList.contains('active')) {
-        setTimeout(resizeCanvas, 200);
-      }
-    });
-    observer.observe(cornerScreen, { attributes: true, attributeFilter: ['class'] });
-
-  </script>
+  // Si entramos a Mi Rincón, reajustar canvas
+  const corner = document.getElementById('screen-corner');
+  const obs = new MutationObserver(() => {
+    if (corner.classList.contains('active')) {
+      setTimeout(resizeCanvas, 200);
+    }
+  });
+  obs.observe(corner, { attributes:true, attributeFilter:['class'] });
+</script>
 </body>
 </html>
