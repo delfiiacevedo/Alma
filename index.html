@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ALMA - Un universo para sentir</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tipografía Nunito desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --marron: #956440;
+      --rosa: #FFB3C1;
+      --amarillo: #FFDF66;
+      --verde: #ABE65F;
+      --azul: #6D96E5;
+      --beige: #F5E9D0;
+      --crema: #FEF7E8;
+
+      --texto-principal: #3c2b22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--crema);
+      color: var(--texto-principal);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout básico */
+    header {
+      background: linear-gradient(135deg, var(--rosa), var(--amarillo));
+      padding: 1.5rem 1.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--amarillo), var(--rosa));
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+
+    .logo-text-main {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-text-sub {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 247, 232, 0.6);
+      border: 1px solid rgba(149, 100, 64, 0.15);
+      transition: background 0.2s, transform 0.1s, box-shadow 0.1s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 247, 232, 1);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--marron);
+      border: 1px solid rgba(149, 100, 64, 0.15);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.3fr);
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-text p {
+      font-size: 1.02rem;
+    }
+
+    .hero-highlight {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--marron);
+    }
+
+    .hero-card {
+      background: var(--beige);
+      border-radius: 1.5rem;
+      padding: 1.3rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      border: 1px solid rgba(149, 100, 64, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.7;
+      filter: blur(1px);
+    }
+
+    .bubble-1 {
+      width: 90px;
+      height: 90px;
+      background: var(--rosa);
+      top: -25px;
+      right: -25px;
+    }
+
+    .bubble-2 {
+      width: 70px;
+      height: 70px;
+      background: var(--azul);
+      bottom: -20px;
+      left: -10px;
+    }
+
+    .bubble-3 {
+      width: 55px;
+      height: 55px;
+      background: var(--amarillo);
+      bottom: 40px;
+      right: 15px;
+    }
+
+    .hero-card-title {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+
+    .hero-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.9rem;
+    }
+
+    .hero-list li {
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .hero-list-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--verde);
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .section-card {
+      background: #fff;
+      border-radius: 1.3rem;
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(149, 100, 64, 0.12);
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .chip {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--crema);
+      border: 1px solid rgba(149, 100, 64, 0.15);
+    }
+
+    .chip-rosa { background: rgba(255, 179, 193, 0.25); }
+    .chip-amarillo { background: rgba(255, 223, 102, 0.35); }
+    .chip-azul { background: rgba(109, 150, 229, 0.22); }
+    .chip-verde { background: rgba(171, 230, 95, 0.28); }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .color-swatch {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #fff;
+    }
+
+    .color-swatch-top {
+      height: 70px;
+    }
+
+    .color-swatch-body {
+      padding: 0.5rem 0.6rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .color-name {
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+
+    .color-hex {
+      font-family: monospace;
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(0,0,0,0.06);
+      margin-top: 0.25rem;
+    }
+
+    .type-sample {
+      margin-top: 1rem;
+      background: var(--crema);
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      border: 1px dashed rgba(149, 100, 64, 0.3);
+    }
+
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.6rem;
+      align-items: center;
+    }
+
+    .type-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      min-width: 90px;
+    }
+
+    .type-preview-large {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .type-preview-alpha {
+      font-size: 1.05rem;
+    }
+
+    .type-preview-numeric {
+      font-size: 1.05rem;
+    }
+
+    footer {
+      background: var(--beige);
+      padding: 1.2rem 1.5rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .footer-tagline {
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .footer-note {
+      opacity: 0.7;
+    }
+
+    /* "Mini app" para explorar emociones */
+    .emo-app {
+      margin-top: 1rem;
+      background: var(--crema);
+      border-radius: 1.3rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(149, 100, 64, 0.2);
+    }
+
+    .emo-form {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .emo-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    select, textarea, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(149, 100, 64, 0.3);
+      background: #fff;
+      resize: vertical;
+      min-height: 2.2rem;
+    }
+
+    textarea {
+      min-height: 70px;
+    }
+
+    button {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--rosa), var(--amarillo));
+      color: #4a2f23;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+      margin-top: 0.2rem;
+      transition: transform 0.1s, box-shadow 0.1s, opacity 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+      opacity: 0.95;
+    }
+
+    button:active {
+      transform: translateY(0px) scale(0.99);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    .emo-output {
+      margin-top: 0.7rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 0.9rem;
+      background: #fff;
+      font-size: 0.88rem;
+      border: 1px dashed rgba(149, 100, 64, 0.3);
+      display: none;
+      white-space: pre-line;
+    }
+
+    .emo-output-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        padding: 1rem 1rem 0.75rem;
+      }
+      main {
+        padding: 1rem;
+      }
+      .two-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        width: 100%;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .hero-card {
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true"></div>
+        <div>
+          <div class="logo-text-main">ALMA</div>
+          <div class="logo-text-sub">Un universo para sentir</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#concepto">Concepto</a>
+        <a href="#proposito">Propósito</a>
+        <a href="#personalidad">Personalidad</a>
+        <a href="#naming">Naming</a>
+        <a href="#visual">Sistema visual</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección hero / introducción -->
+    <section id="concepto">
+      <div class="pill">Concepto del proyecto</div>
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Un universo para sentir</h1>
+          <p>
+            Durante la infancia, el mundo se experimenta por primera vez. Las emociones, incluso las más pequeñas,
+            pueden sentirse enormes. A través de ellas, los chicos descubren su entorno, se relacionan con los demás
+            y comienzan a construir su identidad.
+          </p>
+          <p class="hero-highlight">
+            ALMA nace para explorar ese universo emocional por medio de la imaginación, los recuerdos y las
+            experiencias cotidianas.
+          </p>
+          <p>
+            Es un espacio creativo que transforma emociones en historias, imágenes y experiencias, invitando a los
+            niños y niñas a reconocer, expresar y explorar aquello que sienten.
+          </p>
+        </div>
+        <aside class="hero-card" aria-label="Resumen de ALMA">
+          <div class="bubble bubble-1"></div>
+          <div class="bubble bubble-2"></div>
+          <div class="bubble bubble-3"></div>
+          <h3 class="hero-card-title">ALMA en pocas palabras</h3>
+          <ul class="hero-list">
+            <li>
+              <span class="hero-list-bullet"></span>
+              <span>Explora el universo emocional de la infancia.</span>
+            </li>
+            <li>
+              <span class="hero-list-bullet"></span>
+              <span>Convierte emociones en historias, ilustraciones y experiencias audiovisuales.</span>
+            </li>
+            <li>
+              <span class="hero-list-bullet"></span>
+              <span>Ofrece un espacio cálido y mágico para expresar lo que se siente.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Propósito y público -->
+    <section id="proposito">
+      <div class="pill">Propósito y público</div>
+      <div class="section-card">
+        <div class="two-columns">
+          <div>
+            <h2>Propósito</h2>
+            <p>
+              Dar forma y expresión al universo emocional de la infancia a través de la ilustración, la narrativa
+              y los recursos audiovisuales.
+            </p>
+          </div>
+          <div>
+            <h2>Público</h2>
+            <p>
+              Niños y niñas en edad infantil, en una etapa de descubrimiento, exploración y construcción de su mundo
+              emocional.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini "aplicación" para jugar con emociones -->
+      <div class="emo-app" aria-label="Explorador de emociones">
+        <h3>Explorá una emoción</h3>
+        <p style="font-size:0.9rem; margin-bottom:0.6rem;">
+          Un pequeño ejemplo interactivo: elegí una emoción, escribí una situación y generá una mini historia.
+        </p>
+        <div class="emo-form">
+          <div>
+            <label for="emo-select" class="emo-label">1. ¿Qué emoción querés explorar?</label>
+            <select id="emo-select">
+              <option value="alegría">Alegría</option>
+              <option value="tristeza">Tristeza</option>
+              <option value="miedo">Miedo</option>
+              <option value="enojo">Enojo</option>
+              <option value="sorpresa">Sorpresa</option>
+              <option value="calma">Calma</option>
+            </select>
+          </div>
+          <div>
+            <label for="emo-text" class="emo-label">2. Contá una pequeña situación (en pocas palabras)</label>
+            <textarea id="emo-text" placeholder="Ejemplo: Cuando empiezo en una escuela nueva..."></textarea>
+          </div>
+          <div>
+            <button type="button" id="emo-btn">Crear mi mini historia</button>
+          </div>
+          <div class="emo-output" id="emo-output">
+            <div class="emo-output-title">Tu historia en el universo de ALMA</div>
+            <div id="emo-output-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personalidad y tono -->
+    <section id="personalidad">
+      <div class="pill">Personalidad y tono</div>
+      <div class="section-card">
+        <div class="two-columns">
+          <div>
+            <h2>Personalidad de ALMA</h2>
+            <p>ALMA se expresa como un ser cercano y lúdico, con rasgos muy definidos:</p>
+            <div class="chips">
+              <span class="chip chip-verde">Curiosa</span>
+              <span class="chip chip-rosa">Sensible</span>
+              <span class="chip chip-azul">Imaginativa</span>
+              <span class="chip chip-amarillo">Expresiva</span>
+              <span class="chip chip-verde">Espontánea</span>
+              <span class="chip chip-rosa">Lúdica</span>
+            </div>
+          </div>
+          <div>
+            <h2>Tono de la marca</h2>
+            <p>El tono de comunicación combina calidez y magia:</p>
+            <div class="chips">
+              <span class="chip chip-rosa">Poético</span>
+              <span class="chip chip-amarillo">Cálido</span>
+              <span class="chip chip-azul">Cercano</span>
+              <span class="chip chip-verde">Mágico</span>
+              <span class="chip chip-rosa">Emocional</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Naming -->
+    <section id="naming">
+      <div class="pill">Naming</div>
+      <div class="section-card">
+        <h2>ALMA: Un universo para sentir</h2>
+        <p>
+          ALMA representa el universo interior de cada niño. Es un nombre que remite a aquello que sentimos,
+          imaginamos y experimentamos.
+        </p>
+        <p>
+          Funciona como punto de partida para explorar las emociones desde la sensibilidad, la curiosidad y la
+          creatividad.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sistema visual -->
+    <section id="visual">
+      <div class="pill">Sistema visual</div>
+
+      <!-- Colores -->
+      <div class="section-card" style="margin-bottom:1.5rem;">
+        <h2>Paleta de color</h2>
+        <p style="font-size:0.9rem;">
+          Una paleta cálida y amable, pensada para un universo infantil sensible y lúdico.
+        </p>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="color-swatch-top" style="background: #956440;"></div>
+            <div class="color-swatch-body">
+              <div class="color-name">Marrón</div>
+              <div class="color-hex">#956440</div>
+              <div class="badge">Base cálida</div>
+            </div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-top" style="background: #FFB3C1;"></div>
+            <div class="color-swatch-body">
+              <div class="color-name">Rosa</div>
+              <div class="color-hex">#FFB3C1</div>
+              <div class="badge">Ternura</div>
+            </div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-top" style="background: #FFDF66;"></div>
+            <div class="color-swatch-body">
+              <div class="color-name">Amarillo</div>
+              <div class="color-hex">#FFDF66</div>
+              <div class="badge">Luz y juego</div>
+            </div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-top" style="background: #ABE65F;"></div>
+            <div class="color-swatch-body">
+              <div class="color-name">Verde</div>
+              <div class="color-hex">#ABE65F</div>
+              <div class="badge">Vitalidad</div>
+            </div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-top" style="background: #6D96E5;"></div>
+            <div class="color-swatch-body">
+              <div class="color-name">Azul</div>
+              <div class="color-hex">#6D96E5</div>
+              <div class="badge">Sueño y magia</div>
+            </div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-top" style="background: #F5E9D0;"></div>
+            <div class="color-swatch-body">
+              <div class="color-name">Beige</div>
+              <div class="color-hex">#F5E9D0</div>
+              <div class="badge">Suavidad</div>
+            </div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-swatch-top" style="background: #FEF7E8;"></div>
+            <div class="color-swatch-body">
+              <div class="color-name">Crema</div>
+              <div class="color-hex">#FEF7E8</div>
+              <div class="badge">Fondo amable</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipografía -->
+      <div class="section-card">
+        <h2>Tipografía</h2>
+        <p>La tipografía principal es <strong>Nunito</strong>, utilizada en títulos, textos y elementos de interfaz.</p>
+
+        <div class="type-sample">
+          <div class="type-row">
+            <div class="type-label">Display</div>
+            <div class="type-preview-large">ALMA</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Alfabeto</div>
+            <div class="type-preview-alpha">
+              Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz
+            </div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Numérico</div>
+            <div class="type-preview-numeric">
+              0 1 2 3 4 5 6 7 8 9
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-tagline">ALMA · Un universo para sentir</div>
+      <div class="footer-note">
+        Sistema conceptual y visual basado solo en la información suministrada en el documento.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Lógica simple para la mini app de emociones
+    const emoBtn = document.getElementById('emo-btn');
+    const emoSelect = document.getElementById('emo-select');
+    const emoText = document.getElementById('emo-text');
+    const emoOutput = document.getElementById('emo-output');
+    const emoOutputText = document.getElementById('emo-output-text');
+
+    emoBtn.addEventListener('click', () => {
+      const emocion = emoSelect.value;
+      const situacion = emoText.value.trim();
+
+      let baseSituacion = situacion || 'cuando algo importante pasa en tu día';
+
+      let mensaje = '';
+
+      if (emocion === 'alegría') {
+        mensaje =
+          `Cuando sentís alegría, tu universo interior se llena de luz.\n\n` +
+          `En ALMA, esa alegría se convierte en colores brillantes y ` +
+          `pequeñas historias que cuentan cómo te sentiste en ese momento, como ${baseSituacion}.`;
+      } else if (emocion === 'tristeza') {
+        mensaje =
+          `La tristeza también forma parte de tu universo.\n\n` +
+          `En ALMA, la tristeza no se esconde: se transforma en suaves ilustraciones ` +
+          `y relatos que te ayudan a poner en palabras lo que sentís, por ejemplo ${baseSituacion}.`;
+      } else if (emocion === 'miedo') {
+        mensaje =
+          `El miedo aparece cuando algo nos inquieta.\n\n` +
+          `En ALMA, el miedo se convierte en una historia mágica donde podés ` +
+          `mirarlo de cerca, entenderlo y nombrarlo, tal vez a partir de ${baseSituacion}.`;
+      } else if (emocion === 'enojo') {
+        mensaje =
+          `El enojo puede sentirse enorme.\n\n` +
+          `En ALMA, el enojo se transforma en escenas llenas de movimiento y energía, ` +
+          `para que puedas reconocerlo y expresarlo con respeto, incluso cuando surge ${baseSituacion}.`;
+      } else if (emocion === 'sorpresa') {
+        mensaje =
+          `La sorpresa abre una puerta a lo inesperado.\n\n` +
+          `En ALMA, la sorpresa se vuelve chispas de color y pequeños giros en la historia, ` +
+          `como cuando te encontrás con ${baseSituacion}.`;
+      } else if (emocion === 'calma') {
+        mensaje =
+          `La calma es como un abrazo suave a tu universo interior.\n\n` +
+          `En ALMA, la calma aparece en tonos suaves y relatos tranquilos que te invitan ` +
+          `a respirar y descansar, especialmente después de ${baseSituacion}.`;
+      }
+
+      emoOutputText.textContent = mensaje;
+      emoOutput.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
